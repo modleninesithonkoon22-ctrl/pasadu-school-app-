@@ -1,0 +1,40 @@
+ระบบพัสดุ โรงเรียนเทพสุวรรณชาญวิทยา
+
+หมายเหตุสำคัญก่อนอัปขึ้น Netlify:
+แอพนี้ไม่ใช่เว็บ static อย่างเดียว แต่มี Python backend สำหรับ
+- สร้างไฟล์ Word
+- อ่าน/แก้ไขไฟล์ Excel
+- บันทึกคลังไฟล์จัดซื้อจัดจ้าง
+- ตรวจสิทธิ์ ADMIN
+
+ดังนั้นถ้าอัป ZIP นี้ขึ้น Netlify แบบลากวางปกติ หน้าเว็บอาจเปิดได้บางส่วน
+แต่ปุ่มโหลด Word, ดึง Excel, บันทึกข้อมูล และระบบ login จะทำงานไม่ครบ
+เพราะ Netlify แบบ static upload ไม่ได้รัน app.py
+
+วิธีที่เหมาะกว่า:
+1. ใช้โฮสต์ที่รัน Python ได้ เช่น Render, Railway, Fly.io หรือ VPS
+2. ตั้งคำสั่งเริ่มต้นเป็น:
+   python app.py
+3. ติดตั้ง dependencies จาก requirements.txt
+4. ถ้าใช้ Google Sheets ให้ตั้งค่า service account เป็น environment variable
+   อย่าอัปไฟล์ google-service-account.json แบบสาธารณะ
+
+ไฟล์ที่อยู่ใน ZIP นี้:
+- app.py
+- static/
+- templates/
+- number_files/
+- saved_procurements/
+- requirements.txt
+- render.yaml
+- README และคู่มือที่เกี่ยวข้อง
+
+ไฟล์ที่ตั้งใจไม่ใส่:
+- .env
+- google-service-account.json
+- server-error.log
+- test-output/
+- __pycache__/
+
+ถ้าต้องการเอาขึ้นเว็บให้ครูทุกคนใช้จริงตลอดเวลา แนะนำให้อัปชุดนี้ไป Render/Railway
+แล้วค่อยใช้โดเมนหรือ Netlify เป็นหน้าเว็บเชื่อม backend ภายหลัง

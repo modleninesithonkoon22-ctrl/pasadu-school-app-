@@ -1,0 +1,44 @@
+วิธีเอาระบบพัสดุขึ้นเว็บแบบใช้งานได้จริง
+
+แนะนำให้ใช้ Render ไม่ใช่ Netlify
+เพราะระบบนี้ต้องรัน Python backend (app.py)
+
+ขั้นตอนแบบง่าย:
+
+1. แตกไฟล์ pasadu-app-render-ready.zip ออกเป็นโฟลเดอร์
+
+2. เอาโฟลเดอร์นี้ขึ้น GitHub
+   - เข้า github.com
+   - สร้าง repository ใหม่ เช่น pasadu-school-app
+   - อัปโหลดไฟล์ทั้งหมดจากโฟลเดอร์ที่แตก ZIP
+
+3. เข้า render.com
+   - สมัคร/เข้าสู่ระบบ
+   - กด New
+   - เลือก Web Service
+   - เชื่อม GitHub
+   - เลือก repository ที่อัปโหลดไว้
+
+4. ตั้งค่า Render
+   Name: pasadu-school-app
+   Runtime/Language: Python 3
+   Build Command: pip install -r requirements.txt
+   Start Command: python app.py
+
+5. กด Create Web Service
+   รอ Render build จนเสร็จ จะได้ลิงก์ประมาณ
+   https://pasadu-school-app.onrender.com
+
+6. เวลาแก้แอพภายหลัง
+   - แก้ไฟล์ในเครื่อง
+   - อัปขึ้น GitHub ใหม่
+   - Render จะ deploy เวอร์ชันใหม่ให้
+
+ข้อควรรู้:
+- ไฟล์ Excel ใน number_files จะติดไปกับระบบ
+- ไฟล์ Word template อยู่ใน templates
+- ระบบ login ADMIN ใช้รหัสใน app.py ตอนนี้คือ 034753733
+- ถ้าจะใช้ Google Sheets จริง ให้ตั้งค่า Environment Variables บน Render
+  อย่าอัป google-service-account.json แบบสาธารณะ
+
+ถ้าอยากให้ข้อมูลไม่หายเวลา Render รีสตาร์ท ควรเพิ่ม Persistent Disk หรือย้ายข้อมูลไป Google Sheets / Database ในขั้นต่อไป
