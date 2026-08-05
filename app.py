@@ -29,6 +29,15 @@ NUMBER_DIR = APP_DIR / "number_files"
 NUMBER_ACTIVE_DB = APP_DIR / "number_active.json"
 SAVED_PROCUREMENT_DIR = APP_DIR / "saved_procurements"
 SAVED_PROCUREMENT_DB = SAVED_PROCUREMENT_DIR / "records.json"
+if not (STATIC_DIR / "index.html").is_file() and (APP_DIR / "index.html").is_file():
+    STATIC_DIR = APP_DIR
+if not any(TEMPLATE_DIR.glob("*.docx")) and any(APP_DIR.glob("*.docx")):
+    TEMPLATE_DIR = APP_DIR
+if not any(NUMBER_DIR.glob("*.xlsx")) and any(APP_DIR.glob("*.xlsx")):
+    NUMBER_DIR = APP_DIR
+if not SAVED_PROCUREMENT_DB.is_file() and (APP_DIR / "records.json").is_file():
+    SAVED_PROCUREMENT_DIR = APP_DIR
+    SAVED_PROCUREMENT_DB = APP_DIR / "records.json"
 AUDIT_LOG_DB = APP_DIR / "audit_log.json"
 ADMIN_USER = "ADMIN"
 ADMIN_PASSWORD = os.environ.get("PASADU_ADMIN_PASSWORD", "034753733")
