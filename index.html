@@ -1,0 +1,3973 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ระบบพัสดุ โรงเรียนเทพสุวรรณชาญวิทยา</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #2f3136;
+      --muted: #746f66;
+      --line: #e6decd;
+      --panel: #ffffff;
+      --page: #f7f5f0;
+      --green: #8b6927;
+      --green-2: #c49a42;
+      --gold: #d6ad4f;
+      --gold-soft: #fff8e8;
+      --charcoal: #34363a;
+      --charcoal-2: #5a5750;
+      --red: #b42318;
+      --red-soft: #fff4f2;
+      --blue: #8a6827;
+      --ui-font: "Sarabun", "Leelawadee UI", Tahoma, Arial, sans-serif;
+      --doc-font: "TH Sarabun New", "Sarabun", Tahoma, sans-serif;
+      --shadow: 0 18px 42px rgba(65, 59, 47, .10);
+      --soft-shadow: 0 8px 22px rgba(65, 59, 47, .075);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      min-width: 0;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, .96), rgba(247, 245, 240, .98)),
+        radial-gradient(circle at 14% 0%, rgba(214, 173, 79, .16), transparent 34%),
+        repeating-linear-gradient(90deg, rgba(143, 112, 48, .026) 0 1px, transparent 1px 96px);
+      color: var(--ink);
+      font-family: var(--ui-font);
+      font-size: 20px;
+      line-height: 1.35;
+      min-width: 0;
+      overflow-x: hidden;
+    }
+
+    .topbar {
+      background:
+        linear-gradient(180deg, rgba(255, 248, 228, .10), rgba(0, 0, 0, .20)),
+        linear-gradient(90deg, rgba(0, 0, 0, .18), rgba(0, 0, 0, .08)),
+        url("/static/school-cover.png") center 56% / cover no-repeat;
+      color: #fff;
+      border-bottom: 4px solid rgba(214, 173, 79, .82);
+      box-shadow: 0 18px 42px rgba(65, 59, 47, .16);
+      min-height: 340px;
+      display: flex;
+      align-items: stretch;
+    }
+
+    .topbar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 34px 28px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .school-logo {
+      width: 70px;
+      height: 70px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 50%;
+      padding: 6px;
+      box-shadow: 0 9px 22px rgba(65, 59, 47, .16);
+      border: 2px solid rgba(214, 173, 79, .76);
+      flex: 0 0 auto;
+    }
+
+    .eyebrow {
+      color: #ffe4a3;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, .32);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 38px;
+      line-height: 1.08;
+      font-weight: 900;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, .42);
+    }
+
+    .subhead {
+      color: rgba(255, 255, 255, .92);
+      font-size: 19px;
+      margin-top: 5px;
+      max-width: 720px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, .38);
+    }
+
+    .logout-btn {
+      margin-left: auto;
+      align-self: flex-start;
+      border: 1px solid rgba(255, 255, 255, .62);
+      background: rgba(255, 255, 255, .92);
+      color: #6f541f;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font: 900 16px/1 var(--ui-font);
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(54, 42, 16, .18);
+    }
+
+    .shell {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 22px 24px 38px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .screen-hidden {
+      display: none !important;
+    }
+
+    .home {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 26px 24px 44px;
+    }
+
+    .home-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: flex-end;
+      margin-bottom: 18px;
+    }
+
+    .home-title {
+      margin: 0;
+      color: var(--charcoal);
+      font-size: 40px;
+      line-height: 1.05;
+      font-weight: 900;
+    }
+
+    .home-desc {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 21px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .menu-card {
+      min-height: 170px;
+      border: 1px solid #e1d4b7;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #fff, #fffaf0);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      text-align: left;
+      color: var(--ink);
+      transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      box-shadow: 0 18px 42px rgba(65, 59, 47, .14);
+    }
+
+    .menu-no {
+      display: inline-grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #d9b65e, #9b7229);
+      color: #fff;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+
+    .menu-card h2 {
+      font-size: 27px;
+      margin-bottom: 6px;
+    }
+
+    .menu-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 19px;
+    }
+
+    .placeholder {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 24px 44px;
+    }
+
+    .placeholder-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+
+    .approval-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+      margin-top: 18px;
+    }
+
+    .approval-form {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: linear-gradient(180deg, #ffffff, #fbf8ef);
+      padding: 18px;
+      box-shadow: 0 12px 30px rgba(45, 42, 37, .09);
+    }
+
+    .approval-fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 12px;
+      margin: 12px 0;
+    }
+
+    .approval-item-editor {
+      margin: 12px 0;
+    }
+
+    .approval-item-card {
+      border: 1px solid #ded2b8;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #ffffff, #fbf7ec);
+      box-shadow: 0 8px 18px rgba(45, 42, 37, .07);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .approval-item-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .approval-preview-wrap {
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #e9e6df;
+      padding: 22px;
+      max-height: none;
+    }
+
+    .approval-preview {
+      background: #fff;
+      box-shadow: var(--soft-shadow);
+      margin: 0 auto;
+      padding: 34px 42px;
+    }
+
+    .number-tools {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+      align-items: end;
+    }
+
+    .number-create-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .number-summary {
+      margin: 18px 0 12px;
+      padding: 12px 14px;
+      border: 1px solid #d8ccb2;
+      border-left: 5px solid var(--green-2);
+      border-radius: 8px;
+      background: #fbf7ec;
+      color: #3d372d;
+      font-weight: 900;
+    }
+
+    .number-sheet-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 6px 0 14px;
+      padding: 10px;
+      border: 1px solid #d9cdae;
+      border-radius: 8px;
+      background: #fffdf8;
+      box-shadow: var(--soft-shadow);
+    }
+
+    .number-sheet-tab {
+      border: 1px solid #d2c29a;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #fff, #f8f4e9);
+      color: #3e392f;
+      min-height: 42px;
+      padding: 7px 13px;
+      font-size: 19px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .number-sheet-tab.active {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, #d9b65e, #9b7229);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(143, 105, 39, .18);
+    }
+
+    .number-add-panel {
+      margin: 14px 0;
+      padding: 16px;
+      border: 1px solid #ded2b8;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #ffffff, #fbf7ec);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .number-add-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .number-table-wrap {
+      overflow: auto;
+      border: 1px solid #d6c9ad;
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: var(--soft-shadow);
+      max-height: 680px;
+    }
+
+    .number-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 880px;
+      font-size: 18px;
+    }
+
+    .number-table th,
+    .number-table td {
+      border: 1px solid #ded6c5;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      white-space: nowrap;
+    }
+
+    .number-table th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: linear-gradient(180deg, #f7efd9, #e5d5ad);
+      color: #3d372d;
+      font-size: 19px;
+      font-weight: 900;
+    }
+
+    .number-table td:first-child,
+    .number-table th:first-child {
+      text-align: center;
+      width: 76px;
+    }
+
+    .number-cell-input {
+      width: 100%;
+      min-width: 120px;
+      min-height: 34px;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 650;
+      padding: 4px 6px;
+      box-shadow: none;
+    }
+
+    .number-cell-input:focus {
+      border-color: var(--gold);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(201, 161, 74, .18);
+      outline: none;
+    }
+
+    .number-cell-input.saving {
+      border-color: var(--gold);
+      background: #fffaf0;
+    }
+
+    .saved-filter-row {
+      display: grid;
+      grid-template-columns: minmax(180px, 280px) auto minmax(0, 1fr);
+      gap: 12px;
+      align-items: end;
+      margin-top: 18px;
+    }
+
+    .saved-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .admin-only.screen-hidden {
+      display: none !important;
+    }
+
+    .admin-dashboard {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .admin-card {
+      border: 1px solid #d9cdae;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #fff, #fbf7ec);
+      box-shadow: var(--soft-shadow);
+      padding: 16px;
+    }
+
+    .admin-card h3 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      color: #3d372d;
+    }
+
+    .admin-card strong {
+      display: block;
+      font-size: 28px;
+      color: #8c6725;
+      line-height: 1.1;
+    }
+
+    .admin-form-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(180px, 1fr) auto auto;
+      gap: 12px;
+      align-items: end;
+      margin-top: 16px;
+    }
+
+    .admin-action-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 14px;
+    }
+
+    .audit-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+      max-height: 330px;
+      overflow: auto;
+    }
+
+    .audit-item {
+      border: 1px solid #e1d7c0;
+      border-radius: 8px;
+      background: #fffdf8;
+      padding: 10px 12px;
+      font-size: 17px;
+    }
+
+    .audit-item b {
+      color: #3d372d;
+    }
+
+    .approval-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .approval-exact-page {
+      width: 794px;
+      min-height: 1123px;
+      margin: 0 auto;
+      background: #fff;
+      color: #111;
+      padding: 50px 54px;
+      font-family: "TH Sarabun New", "Sarabun", Tahoma, sans-serif;
+      font-size: 18px;
+      line-height: 1.18;
+      box-shadow: var(--soft-shadow);
+    }
+
+    .approval-exact-title {
+      text-align: center;
+      font-weight: 700;
+      font-size: 21px;
+      margin-bottom: 2px;
+    }
+
+    .approval-exact-school {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .approval-date-line {
+      text-align: right;
+      margin-bottom: 18px;
+    }
+
+    .approval-line {
+      margin: 3px 0;
+      white-space: normal;
+    }
+
+    .approval-indent {
+      text-indent: 42px;
+    }
+
+    .approval-fill {
+      color: var(--red);
+      font-weight: 800;
+      display: inline-block;
+      min-width: 54px;
+      text-align: center;
+      border-bottom: 1px dotted #444;
+      padding: 0 4px;
+      text-indent: 0;
+      vertical-align: baseline;
+    }
+
+    .approval-fill.wide { min-width: 220px; text-align: left; }
+    .approval-fill.xwide { min-width: 360px; text-align: left; }
+    .approval-fill.medium { min-width: 150px; text-align: left; }
+    .approval-fill.short { min-width: 44px; }
+    .approval-fill.date { min-width: 116px; }
+
+    .approval-check-line {
+      margin-top: 8px;
+    }
+
+    .approval-box {
+      display: inline-block;
+      width: 13px;
+      height: 13px;
+      border: 2px solid #111;
+      vertical-align: -2px;
+      margin: 0 4px;
+    }
+
+    .approval-circle {
+      display: inline-block;
+      width: 19px;
+      height: 19px;
+      border: 1.5px solid #111;
+      border-radius: 50%;
+      vertical-align: -4px;
+      margin: 0 4px;
+    }
+
+    .approval-preview-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 18px;
+      table-layout: fixed;
+    }
+
+    .approval-preview-table td,
+    .approval-preview-table th {
+      border: 1px solid #111;
+      padding: 3px 5px;
+      vertical-align: top;
+      text-align: center;
+    }
+
+    .approval-preview-table td:nth-child(2),
+    .approval-preview-table td:nth-child(3) {
+      text-align: left;
+    }
+
+    .approval-part {
+      display: none;
+    }
+
+    .approval-part.active {
+      display: block;
+    }
+
+    .approval-signatures {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      font-size: 18px;
+    }
+
+    .back-btn {
+      border: 1px solid #cdbb8f;
+      background: linear-gradient(180deg, #fff, #fbf5e6);
+      color: #4a4132;
+      border-radius: 6px;
+      min-height: 38px;
+      padding: 7px 12px;
+      font-weight: 900;
+      box-shadow: var(--soft-shadow);
+    }
+
+    .app-toolbar {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 16px 24px 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .app-toolbar h2 {
+      font-size: 24px;
+    }
+
+    .editor {
+      display: none;
+    }
+
+    .panel-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, #ffffff, #f8f1df);
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.15;
+      color: var(--charcoal);
+      font-weight: 900;
+    }
+
+    .panel-body { padding: 20px; }
+
+    .form-section {
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+      margin-top: 14px;
+    }
+
+    .form-section:first-child {
+      border-top: 0;
+      padding-top: 0;
+      margin-top: 0;
+    }
+
+    .section-label {
+      color: #6f541f;
+      font-size: 22px;
+      font-weight: 900;
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #ddcfad;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .control { margin-bottom: 16px; }
+
+    label {
+      display: block;
+      color: #383633;
+      font-size: 19px;
+      font-weight: 900;
+      margin-bottom: 7px;
+    }
+
+    select,
+    input {
+      width: 100%;
+      min-height: 52px;
+      border: 1.5px solid #c8b889;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #fff, #fffaf0);
+      color: var(--ink);
+      font: inherit;
+      font-size: 21px;
+      font-weight: 650;
+      padding: 10px 13px;
+      outline: none;
+      transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 4px rgba(201, 161, 74, .20);
+      background: #fff;
+    }
+
+    .mode-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .mode-btn {
+      min-height: 52px;
+      border: 1.5px solid #cdbb8f;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #fff, #f8f1df);
+      color: #3e392f;
+      font-size: 21px;
+      font-weight: 900;
+      box-shadow: var(--soft-shadow);
+      transition: border-color .16s ease, background .16s ease, color .16s ease, box-shadow .16s ease;
+    }
+
+    .mode-btn.active {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, #d9b65e, #9b7229);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(143, 105, 39, .20);
+    }
+
+    .items-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0 8px;
+    }
+
+    .items-title h3 {
+      margin: 0;
+      font-size: 24px;
+      color: #3a3834;
+      font-weight: 900;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .icon-btn,
+    .small-btn {
+      border: 1px solid #cdbb8f;
+      background: linear-gradient(180deg, #fff, #f8f1df);
+      color: #6f541f;
+      border-radius: 6px;
+      min-height: 36px;
+      padding: 8px 14px;
+      font-size: 19px;
+      font-weight: 900;
+      box-shadow: var(--soft-shadow);
+      transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+    }
+
+    .icon-btn:hover,
+    .small-btn:hover {
+      border-color: var(--gold);
+      box-shadow: 0 10px 24px rgba(45, 42, 37, .13);
+      transform: translateY(-1px);
+    }
+
+    .item-card {
+      border: 1px solid #ded2b8;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: linear-gradient(180deg, #ffffff, #fbf7ec);
+      box-shadow: 0 8px 18px rgba(45, 42, 37, .07);
+    }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--blue);
+    }
+
+    .remove-btn {
+      border: 0;
+      background: #fff0ee;
+      color: var(--red);
+      border-radius: 6px;
+      min-height: 36px;
+      padding: 5px 12px;
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .download {
+      width: 100%;
+      min-height: 58px;
+      border: 0;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #d9b65e, #9b7229);
+      color: #fff;
+      font-size: 24px;
+      font-weight: 900;
+      margin-top: 8px;
+      box-shadow: 0 10px 20px rgba(143, 105, 39, .22);
+    }
+
+    .download:disabled { opacity: .62; cursor: wait; }
+
+    .note {
+      margin: 9px 0 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .preview-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    .section-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px;
+      background: rgba(255, 252, 246, .92);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--soft-shadow);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .preview-tools {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .danger-soft {
+      border-color: #f3beb8;
+      background: linear-gradient(180deg, #fff8f7, #fff0ee);
+      color: var(--red);
+    }
+
+    .section-tab {
+      border: 1px solid #cdbb8f;
+      background: linear-gradient(180deg, #fff, #f8f1df);
+      color: #3e392f;
+      border-radius: 6px;
+      min-height: 48px;
+      padding: 9px 16px;
+      font-size: 20px;
+      font-weight: 900;
+      white-space: nowrap;
+      box-shadow: none;
+    }
+
+    .section-tab.active {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, #d9b65e, #9b7229);
+      color: #fff;
+    }
+
+    .section-page {
+      display: none;
+    }
+
+    .section-page.active {
+      display: block;
+    }
+
+    .paper {
+      background: #fff;
+      border: 1px solid #d4c7a9;
+      border-radius: 8px;
+      box-shadow: 0 24px 56px rgba(45, 42, 37, .16);
+      min-height: 740px;
+      padding: 42px 54px;
+      font-family: "TH Sarabun New", "Sarabun", serif;
+      font-size: 20px;
+      color: #111;
+      overflow: auto;
+    }
+
+    .inline-editor {
+      background: linear-gradient(180deg, #ffffff, #fbf7ec);
+      border: 1px solid #d8ccb2;
+      border-left: 5px solid var(--green-2);
+      border-radius: 8px;
+      padding: 14px;
+      margin: 12px 0 18px;
+      font-family: var(--ui-font);
+      font-size: 19px;
+      box-shadow: 0 12px 28px rgba(45, 42, 37, .11);
+    }
+
+    .inline-editor-title {
+      margin: 0 0 10px;
+      color: #6f541f;
+      font-size: 22px;
+      font-weight: 900;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #ded2b8;
+    }
+
+    .inline-editor .grid-2,
+    .inline-editor .grid-3 {
+      display: grid;
+      gap: 8px;
+    }
+
+    .inline-editor .grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .inline-editor .grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .inline-editor-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      margin-top: 8px;
+    }
+
+    .word-preview {
+      width: 794px;
+      max-width: none;
+      margin: 0 auto;
+    }
+
+    .red-text,
+    .red-fill {
+      color: var(--red);
+      font-weight: 800;
+      white-space: pre-line;
+    }
+
+    .word-p {
+      position: relative;
+      margin: 0;
+      min-height: 1.1em;
+      white-space: pre-wrap;
+      line-height: 1.12;
+      overflow: visible;
+    }
+
+    .word-textbox {
+      display: none !important;
+      color: inherit;
+      pointer-events: none;
+    }
+
+    .word-textbox .word-p {
+      margin: 0;
+      min-height: 0;
+    }
+
+    .word-tab {
+      display: inline-block;
+      width: 42px;
+    }
+
+    .word-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 3px 0;
+      table-layout: fixed;
+    }
+
+    .word-table td {
+      border: 1px solid #111;
+      padding: 1px 4px;
+      vertical-align: top;
+      line-height: 1.12;
+      overflow-wrap: anywhere;
+    }
+
+    .word-table .word-p { margin-bottom: 0; }
+
+    .page-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #8b806d;
+      font-family: "Sarabun", "Leelawadee UI", Tahoma, sans-serif;
+      font-size: 13px;
+      margin: 18px 0;
+    }
+
+    .page-divider::before,
+    .page-divider::after {
+      content: "";
+      height: 1px;
+      background: #d5c8a9;
+      flex: 1;
+    }
+
+    .page-divider span {
+      border: 1px solid #d5c8a9;
+      border-radius: 999px;
+      padding: 2px 10px;
+      background: #fbf7ec;
+      white-space: nowrap;
+    }
+
+    .section-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 28px 0 18px;
+      color: #111;
+      font-family: "Sarabun", "Leelawadee UI", Tahoma, sans-serif;
+      font-size: 15px;
+      font-weight: 900;
+    }
+
+    .section-divider::before,
+    .section-divider::after {
+      content: "";
+      height: 5px;
+      background: #111;
+      flex: 1;
+    }
+
+    .section-divider span {
+      border: 3px solid #111;
+      background: #fff;
+      padding: 4px 16px;
+      white-space: nowrap;
+    }
+
+    details {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    summary {
+      padding: 13px 16px;
+      cursor: pointer;
+      color: #6f541f;
+      font-weight: 900;
+      border-bottom: 1px solid transparent;
+      background: linear-gradient(180deg, #ffffff, #fbf4e4);
+    }
+
+    details[open] summary { border-bottom-color: var(--line); }
+
+    .fields {
+      padding: 14px 16px 16px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .field {
+      border: 1px solid #e1d6be;
+      border-radius: 8px;
+      padding: 10px;
+      background: #fffdf8;
+      min-width: 0;
+    }
+
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 7px;
+    }
+
+    .old-value {
+      color: var(--red);
+      background: var(--red-soft);
+      border: 1px solid #ffd8d2;
+      border-radius: 6px;
+      padding: 3px 7px;
+      overflow-wrap: anywhere;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .count,
+    .limit {
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .limit {
+      text-align: right;
+      margin-top: 4px;
+    }
+
+    .empty {
+      color: var(--muted);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 50;
+      max-width: 360px;
+      padding: 12px 14px;
+      background: #2f2d29;
+      color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, .24);
+      font-size: 17px;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity .18s ease, transform .18s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .login-screen {
+      width: min(560px, calc(100vw - 32px));
+      margin: -70px auto 44px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .login-card {
+      background: rgba(255, 255, 255, .96);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 26px 64px rgba(48, 44, 36, .18);
+      padding: 26px;
+    }
+
+    .login-card h2 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      color: #2f3337;
+      letter-spacing: 0;
+      font-weight: 900;
+    }
+
+    .login-card .note {
+      margin-top: 12px;
+    }
+
+    @media (max-width: 1280px) and (min-width: 1051px) {
+      .menu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .placeholder { max-width: calc(100vw - 32px); }
+      .number-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .number-add-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 1050px) {
+      .shell { grid-template-columns: 1fr; padding: 16px; }
+      .editor { position: static; max-height: none; }
+      .fields { grid-template-columns: 1fr; }
+      .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .home-head { display: block; }
+      .approval-layout { grid-template-columns: 1fr; }
+      .approval-form { position: static; max-height: none; }
+      .approval-preview-wrap { max-height: none; }
+      .approval-fields { grid-template-columns: 1fr; }
+      .approval-item-grid { grid-template-columns: 1fr; }
+      .number-tools { grid-template-columns: 1fr 1fr; }
+      .number-add-grid { grid-template-columns: 1fr 1fr; }
+      .admin-dashboard { grid-template-columns: 1fr; }
+      .admin-form-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      body { font-size: 16px; }
+      .topbar { min-height: 230px; }
+      .topbar-inner {
+        padding: 16px;
+        align-items: flex-start;
+        flex-wrap: wrap;
+      }
+      .school-logo { width: 54px; height: 54px; }
+      .eyebrow { font-size: 14px; }
+      h1 { font-size: 24px; line-height: 1.16; }
+      .subhead { font-size: 15px; }
+      .logout-btn {
+        margin-left: 0;
+        width: 100%;
+        min-height: 42px;
+      }
+      .shell { padding: 12px; }
+      .home {
+        padding: 18px 12px 30px;
+      }
+      .home-title { font-size: 30px; }
+      .home-desc { font-size: 17px; }
+      .menu-grid { grid-template-columns: 1fr; gap: 10px; }
+      .menu-card {
+        min-height: auto;
+        padding: 14px;
+      }
+      .menu-card h2 { font-size: 22px; }
+      .menu-card p { font-size: 16px; }
+      .placeholder {
+        max-width: none;
+        padding: 14px 10px 30px;
+      }
+      .placeholder-card {
+        padding: 16px;
+      }
+      h2 { font-size: 24px; }
+      label { font-size: 16px; }
+      select,
+      input {
+        min-height: 46px;
+        font-size: 17px;
+        padding: 8px 10px;
+      }
+      .mode-btn { min-height: 46px; font-size: 17px; }
+      .small-btn,
+      .back-btn,
+      .remove-btn {
+        min-height: 40px;
+        font-size: 16px;
+        padding: 7px 10px;
+      }
+      .download {
+        min-height: 50px;
+        font-size: 20px;
+      }
+      .items-title {
+        align-items: stretch;
+        flex-direction: column;
+      }
+      .items-title h3,
+      .inline-editor-title,
+      .section-label { font-size: 20px; }
+      .approval-preview-wrap {
+        padding: 10px;
+      }
+      .section-tabs {
+        padding: 8px;
+        gap: 6px;
+      }
+      .section-tab {
+        min-height: 40px;
+        padding: 7px 10px;
+        font-size: 16px;
+      }
+      .grid-2 { grid-template-columns: 1fr; }
+      .inline-editor .grid-2,
+      .inline-editor .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .number-tools { grid-template-columns: 1fr; }
+      .number-create-row { grid-template-columns: 1fr; }
+      .number-add-grid { grid-template-columns: 1fr; }
+      .admin-dashboard,
+      .admin-form-grid { grid-template-columns: 1fr; }
+      .admin-card h3 { font-size: 18px; }
+      .admin-card strong { font-size: 24px; }
+      .number-table {
+        min-width: 720px;
+        font-size: 16px;
+      }
+      .number-table th {
+        font-size: 16px;
+      }
+      .number-cell-input {
+        min-width: 96px;
+        font-size: 16px;
+      }
+      .paper { padding: 22px 18px; font-size: 18px; }
+      .word-preview { width: 760px; }
+    }
+
+    @media (max-width: 430px) {
+      .topbar { min-height: 210px; }
+      .topbar-inner { padding: 14px 12px; }
+      .school-logo { width: 48px; height: 48px; }
+      h1 { font-size: 21px; }
+      .home-title { font-size: 27px; }
+      .placeholder-card,
+      .approval-form,
+      .number-add-panel,
+      .admin-card {
+        padding: 12px;
+      }
+      .mode-buttons {
+        grid-template-columns: 1fr;
+      }
+      .preview-tools,
+      .approval-actions,
+      .admin-action-row,
+      .inline-editor-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .preview-tools .small-btn,
+      .approval-actions .small-btn,
+      .approval-actions .download,
+      .admin-action-row .small-btn,
+      .inline-editor-actions .small-btn {
+        width: 100%;
+      }
+      .section-tab,
+      .number-sheet-tab {
+        font-size: 15px;
+      }
+      .login-screen {
+        width: calc(100vw - 24px);
+        margin-top: -46px;
+      }
+      .login-card {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <img class="school-logo" src="/static/logo.png" alt="โลโก้โรงเรียน">
+      <div>
+        <div class="eyebrow">ระบบงานพัสดุ</div>
+        <h1>โรงเรียนเทพสุวรรณชาญวิทยา</h1>
+        <div class="subhead">กรอกรายละเอียดพัสดุ เห็นตัวอย่างทันที และดาวน์โหลดไฟล์ Word จากฟอร์มเดิม</div>
+      </div>
+      <button class="logout-btn screen-hidden" id="logoutBtn" type="button">&#3629;&#3629;&#3585;&#3592;&#3634;&#3585;&#3619;&#3632;&#3610;&#3610;</button>
+    </div>
+  </header>
+
+  <section class="login-screen screen-hidden" id="loginScreen">
+    <div class="login-card">
+      <h2>LOGIN</h2>
+      <p class="home-desc">&#3648;&#3586;&#3657;&#3634;&#3626;&#3641;&#3656;&#3619;&#3632;&#3610;&#3610;&#3585;&#3656;&#3629;&#3609;&#3651;&#3594;&#3657;&#3591;&#3634;&#3609;</p>
+      <div class="control">
+        <label for="loginRole">&#3626;&#3636;&#3607;&#3608;&#3636;&#3660;&#3612;&#3641;&#3657;&#3651;&#3594;&#3657;&#3591;&#3634;&#3609;</label>
+        <select id="loginRole">
+          <option value="user">&#3612;&#3641;&#3657;&#3585;&#3619;&#3629;&#3585;&#3586;&#3657;&#3629;&#3617;&#3641;&#3621;</option>
+          <option value="admin">&#3649;&#3629;&#3604;&#3617;&#3636;&#3609;&#3614;&#3633;&#3626;&#3604;&#3640;</option>
+        </select>
+      </div>
+      <div class="control">
+        <label for="loginUserName">&#3594;&#3639;&#3656;&#3629;&#3612;&#3641;&#3657;&#3651;&#3594;&#3657;&#3591;&#3634;&#3609;</label>
+        <input id="loginUserName" value="&#3612;&#3641;&#3657;&#3585;&#3619;&#3629;&#3585;&#3586;&#3657;&#3629;&#3617;&#3641;&#3621;">
+      </div>
+      <div class="control" id="loginPasswordWrap" style="display:none;">
+        <label for="loginPassword">&#3619;&#3627;&#3633;&#3626;&#3649;&#3629;&#3604;&#3617;&#3636;&#3609;</label>
+        <input id="loginPassword" type="password" autocomplete="off">
+      </div>
+      <button class="download" id="loginBtn" type="button">&#3648;&#3586;&#3657;&#3634;&#3626;&#3641;&#3656;&#3619;&#3632;&#3610;&#3610;</button>
+      <p class="note">&#3612;&#3641;&#3657;&#3585;&#3619;&#3629;&#3585;&#3586;&#3657;&#3629;&#3617;&#3641;&#3621;&#3652;&#3617;&#3656;&#3605;&#3657;&#3629;&#3591;&#3651;&#3594;&#3657;&#3619;&#3627;&#3633;&#3626;</p>
+    </div>
+  </section>
+
+  <section class="home" id="homeScreen">
+    <div class="home-head">
+      <div>
+        <h2 class="home-title">เมนูระบบพัสดุ</h2>
+        <p class="home-desc">เลือกงานที่ต้องการใช้งาน จากนั้นระบบจะพาไปยังหน้ากรอกข้อมูลของแต่ละเมนู</p>
+      </div>
+    </div>
+    <div class="menu-grid">
+      <button class="menu-card" type="button" data-open-screen="approvalScreen">
+        <span class="menu-no">1</span>
+        <h2>ไฟล์กรอกแบบอนุมัติการจัดซื้อจัดจ้าง</h2>
+        <p>เตรียมเมนูไว้ก่อน รอใส่ไฟล์แบบฟอร์มอนุมัติ</p>
+      </button>
+      <button class="menu-card" type="button" data-open-screen="procurementScreen">
+        <span class="menu-no">2</span>
+        <h2>เมนูจัดซื้อจัดจ้าง</h2>
+        <p>เข้าใช้งานฟอร์ม 5 ส่วนที่ทำไว้ พร้อมพรีวิวและดาวน์โหลด Word</p>
+      </button>
+      <button class="menu-card" type="button" data-open-screen="numberLogScreen">
+        <span class="menu-no">3</span>
+        <h2>เมนูบันทึกเลขที่</h2>
+        <p>เตรียมเมนูไว้ก่อน รอใส่ไฟล์เลขที่และวันที่</p>
+      </button>
+      <button class="menu-card" type="button" data-open-screen="savedProcurementScreen">
+        <span class="menu-no">4</span>
+        <h2>รวมไฟล์จัดซื้อจัดจ้างที่บันทึกแล้ว</h2>
+        <p>ค้นหาไฟล์ที่เคยกรอกไว้ แยกปีงบประมาณ และดาวน์โหลด Word ได้อีกครั้ง</p>
+      </button>
+      <button class="menu-card admin-only screen-hidden" type="button" data-open-screen="adminScreen">
+        <span class="menu-no">5</span>
+        <h2>ศูนย์ผู้ดูแลระบบ</h2>
+        <p>ตรวจการเชื่อมต่อ สำรองข้อมูล ตรวจเลขซ้ำ และดูประวัติการใช้งาน</p>
+      </button>
+    </div>
+  </section>
+
+  <section class="placeholder screen-hidden" id="approvalScreen">
+    <div class="placeholder-card">
+      <button class="back-btn" type="button" data-open-screen="homeScreen">กลับหน้าแรก</button>
+      <h2 style="margin-top:18px;">ไฟล์กรอกแบบอนุมัติการจัดซื้อจัดจ้าง</h2>
+      <p class="home-desc">กรอกข้อความสีแดงจากแบบฟอร์มเดิม แล้วดาวน์โหลดเป็นไฟล์ Word โดยใช้ฟอร์มต้นฉบับ</p>
+      <div class="approval-layout">
+        <div class="approval-form">
+          <div class="control">
+            <label for="approvalTemplateSelect">ไฟล์แบบฟอร์ม</label>
+            <select id="approvalTemplateSelect"></select>
+          </div>
+          <div class="control">
+            <label for="approvalFilename">ชื่อไฟล์ดาวน์โหลด</label>
+            <input id="approvalFilename" value="แบบขออนุญาตให้จัดซื้อหรือจัดจ้าง-แก้ไขแล้ว.docx">
+          </div>
+          <div id="approvalFields" class="approval-fields"></div>
+          <div id="approvalItemFields" class="approval-item-editor screen-hidden">
+            <div class="items-title">
+              <h3>กรอกรายการแนบท้าย</h3>
+              <button class="small-btn" id="approvalAddItemBtn" type="button">+ เพิ่มรายการ</button>
+            </div>
+            <p class="note">กรอกข้อมูลตรงนี้แล้วรายการจะขึ้นในตารางหน้า 2 แบบ Realtime</p>
+            <div id="approvalItems"></div>
+          </div>
+          <div class="approval-actions">
+            <button class="small-btn danger-soft" id="approvalClearBtn" type="button">ล้างข้อความเดิมทั้งหมด</button>
+            <button class="download" id="approvalDownloadBtn" type="button">ดาวน์โหลด Word</button>
+          </div>
+        </div>
+        <div class="approval-preview-wrap">
+          <nav class="section-tabs" id="approvalSectionTabs" aria-label="เลือกส่วนแบบอนุมัติ">
+            <button class="section-tab active" type="button" data-approval-section="approval-part-1">1. แบบขออนุญาต</button>
+            <button class="section-tab" type="button" data-approval-section="approval-part-2">2. รายการแนบท้าย</button>
+          </nav>
+          <p class="section-label">ตัวอย่างแบบฟอร์มแบบ Realtime</p>
+          <div id="approvalPreview" class="word-preview approval-preview">
+            <div class="empty">กำลังโหลดแบบฟอร์ม Word</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="placeholder screen-hidden" id="numberLogScreen">
+    <div class="placeholder-card">
+      <button class="back-btn" type="button" data-open-screen="homeScreen">กลับหน้าแรก</button>
+      <h2 style="margin-top:18px;">เมนูบันทึกเลขที่</h2>
+      <p class="home-desc">ADMIN เป็นผู้กำหนดไฟล์เลขปีงบกลาง หน้านี้แสดงเฉพาะเลขซื้อและเลขจ้างแบบ Realtime</p>
+      <div class="number-tools">
+        <div class="control">
+          <label for="numberFileSelect">ไฟล์เลข</label>
+          <select id="numberFileSelect"></select>
+          <button class="small-btn" id="downloadNumberFileBtn" type="button" style="width:100%; margin-top:8px;">ดาวน์โหลด Excel ปีนี้</button>
+          <button class="small-btn" id="backupNumberFileBtn" type="button" style="width:100%; margin-top:8px;">&#3626;&#3635;&#3619;&#3629;&#3591;&#3586;&#3657;&#3629;&#3617;&#3641;&#3621;</button>
+          <button class="small-btn danger-soft" id="deleteNumberFileBtn" type="button" style="width:100%; margin-top:8px;">ลบไฟล์ปีงบนี้</button>
+        </div>
+        <div class="control">
+          <label for="numberSheetSelect">หน้าชีต</label>
+          <select id="numberSheetSelect"></select>
+        </div>
+        <div class="control">
+          <label for="numberUploadInput">เปลี่ยน/เพิ่มไฟล์ Excel</label>
+          <input id="numberUploadInput" type="file" accept=".xlsx">
+        </div>
+        <div class="control">
+          <label for="newBudgetYear">สร้างไฟล์ปีงบใหม่</label>
+          <div class="number-create-row">
+            <input id="newBudgetYear" value="2570">
+            <button class="small-btn" id="createNumberFileBtn" type="button">ขึ้นปีงบใหม่</button>
+          </div>
+          <p class="note">สร้างไฟล์ใหม่จากโครงเดิม และล้างรายการเก่าให้พร้อมใช้งาน</p>
+        </div>
+      </div>
+      <div class="number-sheet-tabs" id="numberSheetTabs"></div>
+      <div class="number-add-panel">
+        <div class="items-title">
+          <h3>เพิ่มรายการในชีตนี้</h3>
+          <button class="small-btn" id="addNumberRowBtn" type="button">+ บันทึกรายการ</button>
+        </div>
+        <div class="number-add-grid" id="numberAddFields"></div>
+      </div>
+      <div class="number-summary" id="numberSummary">กำลังโหลดข้อมูลเลข...</div>
+      <div class="number-table-wrap">
+        <table class="number-table" id="numberTable"></table>
+      </div>
+    </div>
+  </section>
+
+  <section class="placeholder screen-hidden" id="savedProcurementScreen">
+    <div class="placeholder-card">
+      <button class="back-btn" type="button" data-open-screen="homeScreen">กลับหน้าแรก</button>
+      <h2 style="margin-top:18px;">รวมไฟล์จัดซื้อจัดจ้างที่บันทึกแล้ว</h2>
+      <p class="home-desc">เลือกปีงบประมาณ แล้วโหลดไฟล์ Word ที่เคยบันทึกจากเมนูจัดซื้อจัดจ้างได้</p>
+      <div class="saved-filter-row">
+        <div class="control">
+          <label for="savedFiscalYearSelect">ปีงบประมาณ</label>
+          <select id="savedFiscalYearSelect"></select>
+        </div>
+        <button class="small-btn" id="savedRefreshBtn" type="button">รีเฟรชรายการ</button>
+        <div class="number-summary" id="savedProcurementSummary">กำลังโหลดคลังไฟล์...</div>
+      </div>
+      <div class="number-table-wrap" style="margin-top:14px;">
+        <table class="number-table" id="savedProcurementTable"></table>
+      </div>
+    </div>
+  </section>
+
+  <section class="placeholder screen-hidden" id="adminScreen">
+    <div class="placeholder-card">
+      <button class="back-btn" type="button" data-open-screen="homeScreen">กลับหน้าแรก</button>
+      <h2 style="margin-top:18px;">ศูนย์ผู้ดูแลระบบ</h2>
+      <p class="home-desc">จัดการข้อมูลกลาง สำรองข้อมูล ตรวจเลขซ้ำ และดูประวัติการใช้งานของระบบ</p>
+
+      <div class="admin-dashboard">
+        <div class="admin-card">
+          <h3>แหล่งข้อมูลเลขที่</h3>
+          <strong id="adminSourceText">-</strong>
+          <p class="note" id="adminGoogleMessage">กำลังตรวจสอบ...</p>
+        </div>
+        <div class="admin-card">
+          <h3>ไฟล์เลขกลาง</h3>
+          <strong id="adminActiveFile">-</strong>
+          <p class="note" id="adminActiveSheet">-</p>
+        </div>
+        <div class="admin-card">
+          <h3>ไฟล์ที่บันทึกแล้ว</h3>
+          <strong id="adminSavedCount">0</strong>
+          <p class="note" id="adminSavedYears">-</p>
+        </div>
+      </div>
+
+      <div class="number-add-panel">
+        <div class="items-title">
+          <h3>ตั้งค่า Google Sheets สำหรับเมนูบันทึกเลขที่</h3>
+          <button class="small-btn" id="adminRefreshBtn" type="button">รีเฟรชสถานะ</button>
+        </div>
+        <div class="admin-form-grid">
+          <div class="control">
+            <label for="adminGoogleSheetId">Google Sheet ID</label>
+            <input id="adminGoogleSheetId" placeholder="วางรหัสจากลิงก์ Google Sheets">
+          </div>
+          <div class="control">
+            <label for="adminGoogleSheetName">ชื่อปีงบ/ชื่อไฟล์</label>
+            <input id="adminGoogleSheetName" value="เลข69">
+          </div>
+          <button class="small-btn" id="adminSaveGoogleBtn" type="button">บันทึกค่า</button>
+          <button class="small-btn" id="adminTestGoogleBtn" type="button">ทดสอบเชื่อมต่อ</button>
+        </div>
+        <p class="note">บน Render ต้องใส่ GOOGLE_SERVICE_ACCOUNT_JSON ใน Environment และแชร์ Sheet ให้ service account เป็น Editor</p>
+      </div>
+
+      <div class="number-add-panel">
+        <div class="items-title">
+          <h3>เครื่องมือข้อมูลเลขที่</h3>
+        </div>
+        <div class="admin-action-row">
+          <button class="small-btn" id="adminBackupBtn" type="button">ดาวน์โหลดสำรอง Excel ปีที่เลือก</button>
+          <button class="small-btn" id="adminCheckDuplicateBtn" type="button">ตรวจเลขซ้ำในชีตที่เลือก</button>
+          <button class="small-btn" id="adminOpenNumberBtn" type="button">ไปเมนูบันทึกเลขที่</button>
+        </div>
+        <div class="number-summary" id="adminDuplicateSummary">ยังไม่ได้ตรวจเลขซ้ำ</div>
+      </div>
+
+      <div class="number-add-panel">
+        <div class="items-title">
+          <h3>ประวัติการใช้งานล่าสุด</h3>
+          <button class="small-btn" id="adminAuditRefreshBtn" type="button">รีเฟรชประวัติ</button>
+        </div>
+        <div class="audit-list" id="adminAuditList">
+          <div class="empty">กำลังโหลดประวัติ</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="app-toolbar screen-hidden" id="procurementToolbar">
+    <button class="back-btn" type="button" data-open-screen="homeScreen">กลับหน้าแรก</button>
+    <h2>เมนูจัดซื้อจัดจ้าง</h2>
+  </div>
+
+  <main class="shell screen-hidden" id="procurementScreen">
+    <aside class="panel editor">
+      <div class="panel-head">
+        <h2>กรอกข้อมูล</h2>
+      </div>
+      <div class="panel-body">
+        <div class="form-section">
+          <p class="section-label">ข้อมูลแบบฟอร์ม</p>
+          <div class="control">
+            <label for="templateSelect">ไฟล์แบบฟอร์ม</label>
+            <select id="templateSelect"></select>
+          </div>
+          <div class="grid-2">
+            <div class="control">
+              <label for="docNo">เลขที่</label>
+              <input id="docNo" value="60/2569">
+            </div>
+            <div class="control">
+              <label for="docDate">วันที่</label>
+              <input id="docDate" value="19 พฤษภาคม 2569">
+            </div>
+          </div>
+          <div class="control">
+            <label for="procurementMode">ประเภทงาน</label>
+            <input id="procurementMode" type="hidden" value="purchase">
+            <div class="mode-buttons" data-mode-group="procurementMode">
+              <button class="mode-btn active" type="button" data-mode-value="purchase">จัดซื้อ</button>
+              <button class="mode-btn" type="button" data-mode-value="hire">จัดจ้าง</button>
+            </div>
+          </div>
+          <div class="control">
+            <label for="department">กลุ่มงาน / ฝ่าย</label>
+            <input id="department" value="กลุ่มงานอาคารสถานที่  ฝ่ายบริหารงานทั่วไป">
+          </div>
+          <div class="control">
+            <label for="project">โครงการ</label>
+            <input id="project" value="โครงการส่งเสริมและพัฒนาบริหารทั่วไป">
+          </div>
+          <div class="control">
+            <label for="activity">กิจกรรม</label>
+            <input id="activity" value="กิจกรรมซ่อมแซมพัฒนาปรับปรุงอาคารสถานที่และบริเวณโดยรอบ">
+          </div>
+          <div class="control">
+            <label for="vendor">ผู้ขาย / บริษัท</label>
+            <input id="vendor" value="บริษัท รัตนไพบูลย์ สเตชั่น จำกัด">
+          </div>
+          <div class="grid-2">
+            <div class="control">
+              <label for="fundingType">ประเภทเงิน</label>
+              <input id="fundingType" value="อุดหนุน">
+            </div>
+            <div class="control">
+              <label for="inspectorName">ผู้ตรวจรับพัสดุ</label>
+              <input id="inspectorName" value="นายชัชชัย โพธิ์สุวรรณ">
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="control">
+              <label for="receiptCode">เลขที่ใบตรวจรับพัสดุ</label>
+              <input id="receiptCode" value="ร 60/69">
+            </div>
+            <div class="control">
+              <label for="withholdingTax">หักภาษี ณ ที่จ่าย</label>
+              <input id="withholdingTax" value="-">
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="control">
+              <label for="deliveryNo">เลขที่หนังสือส่งมอบ</label>
+              <input id="deliveryNo" value="1">
+            </div>
+            <div class="control">
+              <label for="bookNo">เล่มที่หนังสือส่งมอบ</label>
+              <input id="bookNo" value="1">
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="control">
+              <label for="receiptPayee">ข้าพเจ้าชื่อ</label>
+              <input id="receiptPayee" value="นายฐานทัพ ศิธรกุล">
+            </div>
+            <div class="control">
+              <label for="receiptFrom">ได้รับเงินจาก</label>
+              <input id="receiptFrom" value="โรงเรียนเทพสุวรรณชาญวิทยา  ตำบลท่าคา  อำเภออัมพวา  จังหวัดสมุทรสงคราม 75110">
+            </div>
+          </div>
+          <div class="control">
+            <label for="receiptAddress">ที่อยู่</label>
+            <input id="receiptAddress" value="ตำบลท่าคา  อำเภออัมพวา  จังหวัดสมุทรสงคราม 75110">
+          </div>
+          <div class="control">
+            <label for="receiptMaterialRef">ได้รับเงินค่าวัสดุตาม</label>
+            <input id="receiptMaterialRef" value="ตามใบกำกับภาษี บริษัท รัตนไพบูลย์ สเตชั่น จำกัด">
+          </div>
+          <div class="grid-2">
+            <div class="control">
+              <label for="requisitionerName">ชื่อผู้เบิก</label>
+              <input id="requisitionerName" value="นายฐานทัพ ศิธรกุล">
+            </div>
+            <div class="control">
+              <label for="requisitionerPosition">ตำแหน่งผู้เบิก</label>
+              <input id="requisitionerPosition" value="หัวหน้างานอาคารสถานที่">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="items-title">
+            <h3>รายละเอียดพัสดุที่จะซื้อ</h3>
+            <button class="small-btn" id="addItemBtn" type="button">+ เพิ่ม</button>
+          </div>
+          <div id="items"></div>
+        </div>
+
+        <div class="form-section">
+          <p class="section-label">ดาวน์โหลด</p>
+          <div class="control">
+            <label for="filename">ชื่อไฟล์ดาวน์โหลด</label>
+            <input id="filename" value="ฟอร์มพัสดุ-แก้ไขแล้ว.docx">
+          </div>
+          <div class="approval-actions">
+            <button class="small-btn" id="saveProcurementBtn" type="button">บันทึกเข้าคลัง</button>
+            <button class="download" id="downloadBtn" type="button">ดาวน์โหลด Word</button>
+          </div>
+          <p class="note">การเพิ่มหลายรายการจะใส่เป็นหลายบรรทัดในช่องรายการของฟอร์ม Word เดิม</p>
+        </div>
+      </div>
+    </aside>
+
+    <section class="preview-shell">
+      <nav class="section-tabs" id="sectionTabs" aria-label="เลือกหน้าฟอร์ม"></nav>
+      <div class="preview-tools">
+        <button class="small-btn danger-soft" id="clearRedBtn" type="button">ล้างข้อความสีแดงเดิมทั้งหมด</button>
+      </div>
+      <div class="paper" id="previewPaper">
+        <div id="formPreview" class="word-preview">
+          <div class="empty">กำลังโหลดฟอร์ม Word</div>
+        </div>
+      </div>
+
+      <details>
+        <summary>ข้อความสีแดงทั้งหมดในฟอร์ม Word</summary>
+        <div id="fields" class="fields"></div>
+      </details>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const templateSelect = document.getElementById('templateSelect');
+    const fieldsEl = document.getElementById('fields');
+    const filenameEl = document.getElementById('filename');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const addItemBtn = document.getElementById('addItemBtn');
+    const itemsEl = document.getElementById('items');
+    const formPreview = document.getElementById('formPreview');
+    const sectionTabs = document.getElementById('sectionTabs');
+    const clearRedBtn = document.getElementById('clearRedBtn');
+    const toast = document.getElementById('toast');
+    const loginRole = document.getElementById('loginRole');
+    const loginUserName = document.getElementById('loginUserName');
+    const loginPasswordWrap = document.getElementById('loginPasswordWrap');
+    const loginPassword = document.getElementById('loginPassword');
+    const loginBtn = document.getElementById('loginBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const screens = {
+      loginScreen: document.getElementById('loginScreen'),
+      homeScreen: document.getElementById('homeScreen'),
+      approvalScreen: document.getElementById('approvalScreen'),
+      procurementScreen: document.getElementById('procurementScreen'),
+      numberLogScreen: document.getElementById('numberLogScreen'),
+      savedProcurementScreen: document.getElementById('savedProcurementScreen'),
+      adminScreen: document.getElementById('adminScreen')
+    };
+    const procurementToolbar = document.getElementById('procurementToolbar');
+    const approvalTemplateSelect = document.getElementById('approvalTemplateSelect');
+    const approvalFilename = document.getElementById('approvalFilename');
+    const approvalFields = document.getElementById('approvalFields');
+    const approvalItemFields = document.getElementById('approvalItemFields');
+    const approvalItemsEl = document.getElementById('approvalItems');
+    const approvalAddItemBtn = document.getElementById('approvalAddItemBtn');
+    const approvalPreview = document.getElementById('approvalPreview');
+    const approvalSectionTabs = document.getElementById('approvalSectionTabs');
+    const approvalDownloadBtn = document.getElementById('approvalDownloadBtn');
+    const approvalClearBtn = document.getElementById('approvalClearBtn');
+    const numberFileSelect = document.getElementById('numberFileSelect');
+    const numberSheetSelect = document.getElementById('numberSheetSelect');
+    const numberUploadInput = document.getElementById('numberUploadInput');
+    const newBudgetYear = document.getElementById('newBudgetYear');
+    const createNumberFileBtn = document.getElementById('createNumberFileBtn');
+    const downloadNumberFileBtn = document.getElementById('downloadNumberFileBtn');
+    const backupNumberFileBtn = document.getElementById('backupNumberFileBtn');
+    const deleteNumberFileBtn = document.getElementById('deleteNumberFileBtn');
+    const numberSheetTabs = document.getElementById('numberSheetTabs');
+    const numberAddFields = document.getElementById('numberAddFields');
+    const addNumberRowBtn = document.getElementById('addNumberRowBtn');
+    const numberSummary = document.getElementById('numberSummary');
+    const numberTable = document.getElementById('numberTable');
+    const saveProcurementBtn = document.getElementById('saveProcurementBtn');
+    const savedFiscalYearSelect = document.getElementById('savedFiscalYearSelect');
+    const savedRefreshBtn = document.getElementById('savedRefreshBtn');
+    const savedProcurementSummary = document.getElementById('savedProcurementSummary');
+    const savedProcurementTable = document.getElementById('savedProcurementTable');
+    const adminSourceText = document.getElementById('adminSourceText');
+    const adminGoogleMessage = document.getElementById('adminGoogleMessage');
+    const adminActiveFile = document.getElementById('adminActiveFile');
+    const adminActiveSheet = document.getElementById('adminActiveSheet');
+    const adminSavedCount = document.getElementById('adminSavedCount');
+    const adminSavedYears = document.getElementById('adminSavedYears');
+    const adminGoogleSheetId = document.getElementById('adminGoogleSheetId');
+    const adminGoogleSheetName = document.getElementById('adminGoogleSheetName');
+    const adminRefreshBtn = document.getElementById('adminRefreshBtn');
+    const adminSaveGoogleBtn = document.getElementById('adminSaveGoogleBtn');
+    const adminTestGoogleBtn = document.getElementById('adminTestGoogleBtn');
+    const adminBackupBtn = document.getElementById('adminBackupBtn');
+    const adminCheckDuplicateBtn = document.getElementById('adminCheckDuplicateBtn');
+    const adminOpenNumberBtn = document.getElementById('adminOpenNumberBtn');
+    const adminDuplicateSummary = document.getElementById('adminDuplicateSummary');
+    const adminAuditRefreshBtn = document.getElementById('adminAuditRefreshBtn');
+    const adminAuditList = document.getElementById('adminAuditList');
+
+    const docNo = document.getElementById('docNo');
+    const docDate = document.getElementById('docDate');
+    const procurementMode = document.getElementById('procurementMode');
+    const department = document.getElementById('department');
+    const project = document.getElementById('project');
+    const activity = document.getElementById('activity');
+    const vendor = document.getElementById('vendor');
+    const fundingType = document.getElementById('fundingType');
+    const inspectorName = document.getElementById('inspectorName');
+    const receiptCode = document.getElementById('receiptCode');
+    const deliveryNo = document.getElementById('deliveryNo');
+    const bookNo = document.getElementById('bookNo');
+    const withholdingTax = document.getElementById('withholdingTax');
+    const receiptPayee = document.getElementById('receiptPayee');
+    const receiptAddress = document.getElementById('receiptAddress');
+    const receiptFrom = document.getElementById('receiptFrom');
+    const receiptMaterialRef = document.getElementById('receiptMaterialRef');
+    const requisitionerName = document.getElementById('requisitionerName');
+    const requisitionerPosition = document.getElementById('requisitionerPosition');
+
+    let templates = [];
+    let numberFiles = [];
+    let currentNumberHeaders = [];
+    let numberRealtimeTimer = null;
+    let numberRealtimeBusy = false;
+    let numberActiveSyncBusy = false;
+    let numberRealtimeSignature = '';
+    let numberActiveSignature = '';
+    let savedProcurementRecords = [];
+    let activeSection = 'section-1';
+    let activeApprovalSection = 'approval-part-1';
+    let redCleared = false;
+    let approvalCleared = false;
+    let approvalItems = [
+      { name: '', detail: '', qty: '', unit: '', price: '', amount: '', note: '' }
+    ];
+    let items = [
+      { name: 'ผลิตภัณฑ์ GASOHOL 95', qty: '6.670', unit: 'ลิตร', price: '44.95' }
+    ];
+
+    let vatAmount = '';
+
+    const SESSION_KEY = 'pasaduSession';
+    const DEFAULT_USER_NAME = '\u0e1c\u0e39\u0e49\u0e01\u0e23\u0e2d\u0e01\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25';
+    const MSG_LOGIN_REQUIRED = '\u0e15\u0e49\u0e2d\u0e07\u0e40\u0e02\u0e49\u0e32\u0e2a\u0e39\u0e48\u0e23\u0e30\u0e1a\u0e1a\u0e01\u0e48\u0e2d\u0e19';
+    const MSG_ADMIN_ONLY = '\u0e15\u0e49\u0e2d\u0e07\u0e40\u0e1b\u0e47\u0e19\u0e41\u0e2d\u0e14\u0e21\u0e34\u0e19\u0e1e\u0e31\u0e2a\u0e14\u0e38\u0e40\u0e17\u0e48\u0e32\u0e19\u0e31\u0e49\u0e19';
+
+    function currentSession() {
+      try {
+        return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function isAdminSession() {
+      const session = currentSession();
+      return session && session.role === 'admin' && session.user === 'ADMIN' && !!session.adminToken;
+    }
+
+    function adminHeaders(extra = {}) {
+      const session = currentSession() || {};
+      const headers = { ...extra };
+      if (session.adminToken) headers['X-Pasadu-Admin-Token'] = session.adminToken;
+      if (session.user) headers['X-Pasadu-User'] = session.user;
+      if (session.role) headers['X-Pasadu-Role'] = session.role;
+      return headers;
+    }
+
+    function sessionHeaders(extra = {}) {
+      const session = currentSession() || {};
+      const headers = { ...extra };
+      if (session.user) headers['X-Pasadu-User'] = session.user;
+      if (session.role) headers['X-Pasadu-Role'] = session.role;
+      return headers;
+    }
+
+    function applyAccess() {
+      const admin = isAdminSession();
+      if (logoutBtn) logoutBtn.classList.toggle('screen-hidden', !currentSession());
+      document.querySelectorAll('.admin-only').forEach(element => {
+        element.classList.toggle('screen-hidden', !admin);
+      });
+      if (numberFileSelect) numberFileSelect.disabled = !admin;
+      if (createNumberFileBtn) createNumberFileBtn.style.display = admin ? '' : 'none';
+      if (deleteNumberFileBtn) deleteNumberFileBtn.style.display = admin ? '' : 'none';
+      if (numberUploadInput) numberUploadInput.disabled = !admin;
+      numberTable?.querySelectorAll('.number-delete-btn').forEach(button => {
+        button.style.display = admin ? '' : 'none';
+      });
+      savedProcurementTable?.querySelectorAll('.saved-delete-btn').forEach(button => {
+        button.style.display = admin ? '' : 'none';
+        button.disabled = !admin;
+      });
+    }
+
+    function syncLoginRole() {
+      const admin = loginRole?.value === 'admin';
+      if (loginPasswordWrap) loginPasswordWrap.style.display = admin ? '' : 'none';
+      if (admin) {
+        loginUserName.value = 'ADMIN';
+      } else if (!loginUserName.value || loginUserName.value.trim().toUpperCase() === 'ADMIN') {
+        loginUserName.value = DEFAULT_USER_NAME;
+      }
+      if (!admin && loginPassword) loginPassword.value = '';
+    }
+
+    async function loginToApp() {
+      const role = loginRole.value || 'user';
+      const user = (loginUserName.value || '').trim() || (role === 'admin' ? 'ADMIN' : DEFAULT_USER_NAME);
+      const adminPassword = loginPassword.value || '';
+      try {
+        const res = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ role, user, password: adminPassword })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || MSG_ADMIN_ONLY);
+        localStorage.setItem(SESSION_KEY, JSON.stringify(data.session));
+        loginPassword.value = '';
+        showScreen('homeScreen');
+        applyAccess();
+      } catch (error) {
+        showToast(error.message || MSG_ADMIN_ONLY);
+      }
+    }
+
+    function logoutFromApp() {
+      const headers = adminHeaders();
+      localStorage.removeItem(SESSION_KEY);
+      if (Object.keys(headers).length) {
+        fetch('/api/logout', { method: 'POST', headers }).catch(() => {});
+      }
+      if (loginPassword) loginPassword.value = '';
+      syncLoginRole();
+      showScreen('loginScreen');
+      applyAccess();
+    }
+
+    function restoreLoginSession() {
+      localStorage.removeItem(SESSION_KEY);
+      syncLoginRole();
+      showScreen('loginScreen');
+      applyAccess();
+    }
+
+    function showScreen(screenId) {
+      if (screenId !== 'loginScreen' && !currentSession()) {
+        showToast(MSG_LOGIN_REQUIRED);
+        screenId = 'loginScreen';
+      }
+      if (screenId === 'adminScreen' && !isAdminSession()) {
+        showToast(MSG_ADMIN_ONLY);
+        screenId = 'homeScreen';
+      }
+      Object.entries(screens).forEach(([id, element]) => {
+        if (element) element.classList.toggle('screen-hidden', id !== screenId);
+      });
+      procurementToolbar.classList.toggle('screen-hidden', screenId !== 'procurementScreen');
+      if (screenId === 'numberLogScreen') {
+        loadNumberFiles(numberFileSelect.value);
+        startNumberRealtime();
+      } else {
+        stopNumberRealtime();
+      }
+      if (screenId === 'savedProcurementScreen') loadSavedProcurements(savedFiscalYearSelect.value);
+      if (screenId === 'adminScreen') loadAdminDashboard();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    const money = new Intl.NumberFormat('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const THAI_MONTHS = [
+      '',
+      'มกราคม',
+      'กุมภาพันธ์',
+      'มีนาคม',
+      'เมษายน',
+      'พฤษภาคม',
+      'มิถุนายน',
+      'กรกฎาคม',
+      'สิงหาคม',
+      'กันยายน',
+      'ตุลาคม',
+      'พฤศจิกายน',
+      'ธันวาคม'
+    ];
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      window.clearTimeout(showToast.timer);
+      showToast.timer = window.setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    function tableCell(value) {
+      return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[char]));
+    }
+
+    async function loadNumberFiles(preferredFile = '') {
+      try {
+        numberRealtimeSignature = '';
+        const res = await fetch('/api/number-files');
+        const data = await res.json();
+        numberFiles = data.files || [];
+        const active = data.active || {};
+        numberFileSelect.innerHTML = '';
+        if (!numberFiles.length) {
+          numberActiveSignature = '';
+          numberFileSelect.innerHTML = '<option value="">ยังไม่มีไฟล์เลข</option>';
+          numberSheetSelect.innerHTML = '<option value="">-</option>';
+          numberTable.innerHTML = '';
+          renderNumberAddFields([]);
+          numberSummary.textContent = 'ยังไม่มีไฟล์ Excel สำหรับบันทึกเลข';
+          return;
+        }
+        numberFiles.forEach(file => {
+          const option = document.createElement('option');
+          option.value = file.name;
+          option.textContent = file.name;
+          numberFileSelect.appendChild(option);
+        });
+        const targetFile = preferredFile || active.file || numberFileSelect.value;
+        if (targetFile && numberFiles.some(file => file.name === targetFile)) {
+          numberFileSelect.value = targetFile;
+        }
+        numberActiveSignature = JSON.stringify({ file: active.file || numberFileSelect.value, sheet: active.sheet || '' });
+        renderNumberSheetOptions(active.sheet || '');
+        await loadNumberLog();
+      } catch (error) {
+        numberSummary.textContent = 'โหลดไฟล์เลขไม่สำเร็จ';
+      }
+    }
+
+    function renderNumberSheetOptions(preferredSheet = '') {
+      const selected = numberFiles.find(file => file.name === numberFileSelect.value);
+      const sheets = selected?.sheets || [];
+      numberSheetSelect.innerHTML = '';
+      numberSheetTabs.innerHTML = '';
+      sheets.forEach(sheet => {
+        const option = document.createElement('option');
+        option.value = sheet;
+        option.textContent = sheet;
+        numberSheetSelect.appendChild(option);
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'number-sheet-tab';
+        button.dataset.sheet = sheet;
+        button.textContent = sheet;
+        button.addEventListener('click', async () => {
+          numberSheetSelect.value = sheet;
+          renderNumberSheetTabs();
+          await loadNumberLog();
+        });
+        numberSheetTabs.appendChild(button);
+      });
+      if (preferredSheet && sheets.includes(preferredSheet)) numberSheetSelect.value = preferredSheet;
+      renderNumberSheetTabs();
+    }
+
+    function renderNumberSheetTabs() {
+      numberSheetTabs.querySelectorAll('.number-sheet-tab').forEach(button => {
+        button.classList.toggle('active', button.dataset.sheet === numberSheetSelect.value);
+      });
+    }
+
+    function renderNumberAddFields(headers = []) {
+      currentNumberHeaders = headers;
+      numberAddFields.innerHTML = '';
+      if (!headers.length) {
+        numberAddFields.innerHTML = '<div class="empty">ไม่มีหัวตารางสำหรับเพิ่มรายการ</div>';
+        return;
+      }
+      headers.forEach((header, index) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'control';
+        wrap.innerHTML = `
+          <label></label>
+          <input data-number-col="${index}">
+        `;
+        wrap.querySelector('label').textContent = header || `คอลัมน์ ${index + 1}`;
+        numberAddFields.appendChild(wrap);
+      });
+    }
+
+    function startNumberRealtime() {
+      stopNumberRealtime();
+      numberRealtimeTimer = window.setInterval(async () => {
+        const active = document.activeElement;
+        if (screens.numberLogScreen?.classList.contains('screen-hidden')) return;
+        if (active && (numberTable.contains(active) || numberAddFields.contains(active))) return;
+        const changed = await syncActiveNumberFile({ silent: true });
+        if (!changed) loadNumberLog({ silent: true });
+      }, 4500);
+    }
+
+    function stopNumberRealtime() {
+      if (numberRealtimeTimer) {
+        window.clearInterval(numberRealtimeTimer);
+        numberRealtimeTimer = null;
+      }
+    }
+
+    async function syncActiveNumberFile(options = {}) {
+      if (numberActiveSyncBusy) return false;
+      numberActiveSyncBusy = true;
+      const silent = options.silent === true;
+      try {
+        const res = await fetch('/api/number-active');
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'active failed');
+        const active = data.active || {};
+        const nextSignature = JSON.stringify({ file: active.file || '', sheet: active.sheet || '' });
+        const needsReload = !!active.file && (
+          active.file !== numberFileSelect.value ||
+          !numberFiles.some(file => file.name === active.file) ||
+          nextSignature !== numberActiveSignature
+        );
+        numberActiveSignature = nextSignature;
+        if (!needsReload) return false;
+        await loadNumberFiles(active.file);
+        if (silent) showToast(`ADMIN เปลี่ยนไฟล์ปีงบเป็น ${active.file}`);
+        return true;
+      } catch (error) {
+        return false;
+      } finally {
+        numberActiveSyncBusy = false;
+      }
+    }
+
+    async function setActiveNumberFile(fileName = numberFileSelect.value, sheetName = numberSheetSelect.value || '') {
+      if (!fileName || !isAdminSession()) return false;
+      try {
+        const res = await fetch('/api/number-active', {
+          method: 'POST',
+          headers: adminHeaders({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify({ file: fileName, sheet: sheetName })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'active failed');
+        numberActiveSignature = JSON.stringify({
+          file: data.active?.file || fileName,
+          sheet: data.active?.sheet || sheetName || ''
+        });
+        showToast(`ตั้งไฟล์ปีงบกลางเป็น ${fileName} แล้ว`);
+        return true;
+      } catch (error) {
+        showToast(error.message || 'ตั้งไฟล์ปีงบกลางไม่สำเร็จ');
+        return false;
+      }
+    }
+
+    async function loadNumberLog(options = {}) {
+      if (!numberFileSelect.value) return;
+      if (numberRealtimeBusy) return;
+      const silent = options.silent === true;
+      numberRealtimeBusy = true;
+      if (!silent) numberSummary.textContent = 'กำลังโหลดข้อมูลเลข...';
+      const params = new URLSearchParams({
+        file: numberFileSelect.value,
+        sheet: numberSheetSelect.value || ''
+      });
+      try {
+        const res = await fetch(`/api/number-log?${params.toString()}`);
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'load failed');
+        const nextSignature = JSON.stringify({
+          file: data.file,
+          sheet: data.sheet,
+          rowCount: data.rowCount,
+          headers: data.headers || [],
+          rows: data.rows || []
+        });
+        if (silent && nextSignature === numberRealtimeSignature) return;
+        numberRealtimeSignature = nextSignature;
+        renderNumberSheetOptions(data.sheet);
+        numberSummary.textContent = `ไฟล์ ${data.file} | ชีต ${data.sheet} | ${data.rowCount} รายการ`;
+        const headers = data.headers || [];
+        const excelColumns = data.excelColumns || headers.map((_, index) => index + 1);
+        const rows = data.rows || [];
+        renderNumberAddFields(headers);
+        const headHtml = headers.map(header => `<th>${tableCell(header)}</th>`).join('');
+        const bodyHtml = rows.map(row => {
+          const values = row.values || row;
+          const excelRow = row.excelRow || '';
+          const cells = headers.map((_, index) => `
+            <td>
+              <input class="number-cell-input" data-original="${tableCell(values[index])}" data-excel-row="${excelRow}" data-excel-col="${excelColumns[index] || index + 1}" value="${tableCell(values[index])}">
+            </td>
+          `).join('');
+          return `<tr>${cells}</tr>`;
+        }).join('');
+        numberTable.innerHTML = `<thead><tr>${headHtml}</tr></thead><tbody>${bodyHtml}</tbody>`;
+        numberTable.querySelectorAll('.number-cell-input').forEach(input => {
+          input.addEventListener('change', () => updateNumberCell(input));
+          input.addEventListener('keydown', event => {
+            if (event.key === 'Enter') {
+              event.preventDefault();
+              input.blur();
+            }
+          });
+        });
+        applyAccess();
+      } catch (error) {
+        if (!silent) {
+          numberTable.innerHTML = '';
+          renderNumberAddFields([]);
+          numberSummary.textContent = 'อ่านข้อมูลเลขไม่สำเร็จ';
+        }
+      } finally {
+        numberRealtimeBusy = false;
+      }
+    }
+
+    async function addNumberRow() {
+      if (!numberFileSelect.value || !numberSheetSelect.value || !currentNumberHeaders.length) return;
+      const values = currentNumberHeaders.map((_, index) => (
+        numberAddFields.querySelector(`[data-number-col="${index}"]`)?.value || ''
+      ));
+      if (!values.some(value => value.trim())) {
+        showToast('กรุณากรอกข้อมูลอย่างน้อย 1 ช่อง');
+        return;
+      }
+      addNumberRowBtn.disabled = true;
+      addNumberRowBtn.textContent = 'กำลังบันทึก...';
+      try {
+        const res = await fetch('/api/number-add-row', {
+          method: 'POST',
+          headers: sessionHeaders({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify({
+            file: numberFileSelect.value,
+            sheet: numberSheetSelect.value,
+            values
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'add failed');
+        numberAddFields.querySelectorAll('input[data-number-col]').forEach(input => {
+          input.value = '';
+        });
+        showToast('เพิ่มรายการแล้ว');
+        await loadNumberLog();
+      } catch (error) {
+        showToast(error.message || 'เพิ่มรายการไม่สำเร็จ');
+      } finally {
+        addNumberRowBtn.disabled = false;
+        addNumberRowBtn.textContent = '+ บันทึกรายการ';
+      }
+    }
+
+    async function deleteNumberRow(excelRow) {
+      if (!excelRow || !numberFileSelect.value || !numberSheetSelect.value) return;
+      if (!window.confirm('ต้องการลบรายการนี้ออกจากไฟล์ Excel ใช่ไหม')) return;
+      try {
+        const res = await fetch('/api/number-delete-row', {
+          method: 'POST',
+          headers: adminHeaders({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify({
+            file: numberFileSelect.value,
+            sheet: numberSheetSelect.value,
+            excelRow
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'delete failed');
+        showToast('ลบรายการแล้ว');
+        await loadNumberLog();
+      } catch (error) {
+        showToast('ลบรายการไม่สำเร็จ');
+      }
+    }
+
+    async function updateNumberCell(input) {
+      if (!input || input.value === input.dataset.original) return;
+      input.classList.add('saving');
+      try {
+        const res = await fetch('/api/number-update-cell', {
+          method: 'POST',
+          headers: sessionHeaders({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify({
+            file: numberFileSelect.value,
+            sheet: numberSheetSelect.value,
+            excelRow: input.dataset.excelRow,
+            excelCol: input.dataset.excelCol,
+            value: input.value
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'update failed');
+        input.dataset.original = input.value;
+        showToast('บันทึกการแก้ไขแล้ว');
+      } catch (error) {
+        input.value = input.dataset.original || '';
+        showToast(error.message || 'แก้ไขรายการไม่สำเร็จ');
+      } finally {
+        input.classList.remove('saving');
+      }
+    }
+
+    async function uploadNumberFile() {
+      const file = numberUploadInput.files?.[0];
+      if (!file) return;
+      if (!file.name.toLowerCase().endsWith('.xlsx')) {
+        showToast('กรุณาเลือกไฟล์ .xlsx');
+        return;
+      }
+      try {
+        const res = await fetch('/api/number-upload', {
+          method: 'POST',
+          headers: adminHeaders({ 'X-Filename': encodeURIComponent(file.name) }),
+          body: await file.arrayBuffer()
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'upload failed');
+        showToast('เพิ่มไฟล์เลขแล้ว');
+        numberUploadInput.value = '';
+        await loadNumberFiles(data.name);
+      } catch (error) {
+        showToast('เพิ่มไฟล์เลขไม่สำเร็จ');
+      }
+    }
+
+    async function createNumberFile() {
+      const year = (newBudgetYear.value || '').trim();
+      if (!year || !numberFileSelect.value) return;
+      const filename = `เลข${year.slice(-2)}.xlsx`;
+      try {
+        const res = await fetch('/api/number-create', {
+          method: 'POST',
+          headers: adminHeaders({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify({ source: numberFileSelect.value, filename, clearData: true })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'create failed');
+        showToast(`สร้างไฟล์ ${filename} แล้ว`);
+        await loadNumberFiles(data.name);
+      } catch (error) {
+        showToast(error.message || 'สร้างไฟล์ปีใหม่ไม่สำเร็จ');
+      }
+    }
+
+    function downloadNumberFile() {
+      const file = numberFileSelect.value;
+      if (!file) return;
+      window.location.href = `/api/number-download?file=${encodeURIComponent(file)}`;
+    }
+
+    function backupNumberFile() {
+      const file = numberFileSelect.value;
+      if (!file) return;
+      window.location.href = `/api/number-backup?file=${encodeURIComponent(file)}`;
+    }
+
+    async function deleteNumberFile() {
+      const file = numberFileSelect.value;
+      if (!file) return;
+      if (!confirm(`ต้องการลบไฟล์ ${file} ใช่ไหม?`)) return;
+      try {
+        const res = await fetch('/api/number-delete-file', {
+          method: 'POST',
+          headers: adminHeaders({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify({ file })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'delete failed');
+        showToast(`ลบไฟล์ ${file} แล้ว`);
+        await loadNumberFiles();
+      } catch (error) {
+        showToast('ลบไฟล์ปีงบไม่สำเร็จ');
+      }
+    }
+
+    function selectedTemplate() {
+      return templates.find(t => t.name === templateSelect.value);
+    }
+
+    function selectedApprovalTemplate() {
+      return templates.find(t => t.name === approvalTemplateSelect.value);
+    }
+
+    function approvalInputId(index) {
+      return `approval-field-${index}`;
+    }
+
+    function approvalFieldLabel(defaultText) {
+      const labels = {
+        'นางธัญญธร  เลิศวณิชย์สกุล': 'ชื่อหัวหน้าแผนงาน',
+        'นางสาวอรวรรณ  ตันเจริญ': 'ชื่อเจ้าหน้าที่การเงิน',
+        'นายฐานทัพ ศิธรกุล': 'ชื่อเจ้าหน้าที่พัสดุ',
+        'นางสาวศิริลักษณ์ โตสัมฤทธิ์': 'ชื่อหัวหน้าฝ่าย',
+        'หัวหน้าฝ่ายบริหารงานทั่วไป': 'ตำแหน่งหัวหน้าฝ่าย'
+      };
+      return labels[defaultText] || defaultText;
+    }
+
+    function approvalVirtualValue(key, fallback = '') {
+      return approvalFields.querySelector(`input[data-virtual-key="${CSS.escape(key)}"]`)?.value || fallback;
+    }
+
+    function approvalVirtualFill(key, fallback = '', className = '') {
+      const classes = ['approval-fill', className].filter(Boolean).join(' ');
+      return `<span class="${classes}" data-virtual-red-key="${key}">${approvalVirtualValue(key, fallback)}</span>`;
+    }
+
+    function renderApprovalPreview() {
+      if (!approvalPreview.querySelector('.approval-exact-page')) {
+        approvalPreview.innerHTML = buildApprovalExactPreview();
+      }
+      approvalFields.querySelectorAll('input[data-key]').forEach(input => {
+        approvalPreview.querySelectorAll(`[data-red-key="${CSS.escape(input.dataset.key)}"]`).forEach(span => {
+          span.textContent = input.value;
+        });
+      });
+      approvalFields.querySelectorAll('input[data-virtual-key]').forEach(input => {
+        approvalPreview.querySelectorAll(`[data-virtual-red-key="${CSS.escape(input.dataset.virtualKey)}"]`).forEach(span => {
+          span.textContent = input.value;
+        });
+      });
+      switchApprovalSection(activeApprovalSection);
+    }
+
+    function approvalValue(key) {
+      return approvalFields.querySelector(`input[data-key="${CSS.escape(key)}"]`)?.value || '';
+    }
+
+    function approvalFill(key, className = '') {
+      const classes = ['approval-fill', className].filter(Boolean).join(' ');
+      return `<span class="${classes}" data-red-key="${key}">${approvalValue(key)}</span>`;
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[char]));
+    }
+
+    function refreshApprovalPreview() {
+      approvalPreview.innerHTML = buildApprovalExactPreview();
+      renderApprovalPreview();
+    }
+
+    function switchApprovalSection(sectionId) {
+      activeApprovalSection = sectionId;
+      approvalPreview.querySelectorAll('.approval-part').forEach(section => {
+        section.classList.toggle('active', section.id === sectionId);
+      });
+      approvalSectionTabs.querySelectorAll('[data-approval-section]').forEach(button => {
+        button.classList.toggle('active', button.dataset.approvalSection === sectionId);
+      });
+      approvalFields.classList.toggle('screen-hidden', sectionId === 'approval-part-2');
+      approvalItemFields.classList.toggle('screen-hidden', sectionId !== 'approval-part-2');
+    }
+
+    function approvalAttachmentRows() {
+      const rows = Array.from({ length: 30 }, (_, index) => {
+        const item = approvalItems[index] || {};
+        const qtyUnit = [item.qty, item.unit].filter(Boolean).join(' ');
+        return `
+        <tr>
+          <td>${index + 1}</td>
+          <td>${escapeHtml(item.name)}</td>
+          <td>${escapeHtml(item.detail)}</td>
+          <td>${escapeHtml(qtyUnit)}</td>
+          <td>${escapeHtml(item.price)}</td>
+          <td>${escapeHtml(item.amount)}</td>
+          <td>${escapeHtml(item.note)}</td>
+        </tr>
+      `;
+      });
+      return rows.join('');
+    }
+
+    function renderApprovalItems() {
+      approvalItemsEl.innerHTML = '';
+      approvalItems.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'approval-item-card';
+        card.dataset.index = String(index);
+        card.innerHTML = `
+          <div class="item-top">
+            <span>รายการที่ ${index + 1}</span>
+            <button class="remove-btn" type="button">ลบ</button>
+          </div>
+          <div class="control">
+            <label>รายการ</label>
+            <input data-field="name" value="">
+          </div>
+          <div class="control">
+            <label>รายละเอียดพัสดุ / ลักษณะงานจ้าง</label>
+            <input data-field="detail" value="">
+          </div>
+          <div class="approval-item-grid">
+            <div class="control">
+              <label>จำนวน</label>
+              <input data-field="qty" value="">
+            </div>
+            <div class="control">
+              <label>หน่วย</label>
+              <input data-field="unit" value="">
+            </div>
+            <div class="control">
+              <label>ราคา/หน่วย</label>
+              <input data-field="price" value="">
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="control">
+              <label>จำนวนเงิน</label>
+              <input data-field="amount" value="">
+            </div>
+            <div class="control">
+              <label>หมายเหตุ</label>
+              <input data-field="note" value="">
+            </div>
+          </div>
+        `;
+        card.querySelectorAll('input[data-field]').forEach(input => {
+          input.value = item[input.dataset.field] || '';
+          input.addEventListener('input', () => {
+            approvalCleared = false;
+            item[input.dataset.field] = input.value;
+            refreshApprovalPreview();
+          });
+        });
+        card.querySelector('.remove-btn').addEventListener('click', () => {
+          approvalItems.splice(index, 1);
+          if (!approvalItems.length) approvalItems.push({ name: '', detail: '', qty: '', unit: '', price: '', amount: '', note: '' });
+          renderApprovalItems();
+          refreshApprovalPreview();
+        });
+        approvalItemsEl.appendChild(card);
+      });
+    }
+
+    function buildApprovalAttachmentPreview() {
+      const projectOwnerName = approvalVirtualFill('__approval_project_owner', approvalValue('นายฐานทัพ ศิธรกุล'), 'medium');
+      const requesterName = approvalVirtualFill('__approval_requester', approvalValue('นายฐานทัพ ศิธรกุล'), 'medium');
+      const chiefName = approvalFill('นางสาวศิริลักษณ์ โตสัมฤทธิ์', 'medium');
+      const chiefPosition = approvalFill('หัวหน้าฝ่ายบริหารงานทั่วไป', 'medium');
+      return `
+        <div class="approval-exact-page">
+          <table class="approval-preview-table">
+            <thead>
+              <tr>
+                <th style="width:42px;">ลำดับ<br>ที่</th>
+                <th style="width:190px;">รายการ</th>
+                <th style="width:92px;">รายละเอียดพัสดุ/<br>ลักษณะงานจ้าง</th>
+                <th style="width:76px;">จำนวน/หน่วย</th>
+                <th style="width:70px;">ราคา/หน่วย</th>
+                <th style="width:72px;">จำนวนเงิน</th>
+                <th style="width:60px;">หมายเหตุ</th>
+              </tr>
+            </thead>
+            <tbody>${approvalAttachmentRows()}</tbody>
+          </table>
+          <div class="approval-signatures" style="margin-top:28px;">
+            <div>
+              <div>ลงชื่อ................................................ผู้รับผิดชอบโครงการ</div>
+              <div style="text-align:center;">(${projectOwnerName})</div>
+            </div>
+            <div>
+              <div>ลงชื่อ................................................ผู้ขอซื้อ/จ้าง</div>
+              <div style="text-align:center;">(${requesterName})</div>
+            </div>
+          </div>
+          <div style="text-align:center;margin-top:42px;">
+            <div>ลงชื่อ..........................................................</div>
+            <div>(${chiefName})</div>
+            <div>${chiefPosition}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildApprovalExactPreview() {
+      const day = approvalFill('22', 'short');
+      const month = approvalFill('พฤษภาคม', 'medium');
+      const year = approvalFill('2569', 'short');
+      const dept = approvalFill('อาคารสถานที่ ฝ่ายบริหารงานทั่วไป', 'wide');
+      const project = approvalFill('ส่งเสริมและพัฒนางานบริหารงานทั่วไป', 'wide');
+      const activity = approvalFill('ซ่อมแซม พัฒนา ปรับปรุง อาคารสถานที่และบริเวณโดยรอบ', 'xwide');
+      const startDate = approvalFill('1 ตุลาคม 2568', 'date');
+      const endDate = approvalFill('30 กันยายน 2569', 'date');
+      const headName = approvalFill('นางธัญญธร  เลิศวณิชย์สกุล', 'medium');
+      const financeName = approvalFill('นางสาวอรวรรณ  ตันเจริญ', 'medium');
+      const officerName = approvalFill('นายฐานทัพ ศิธรกุล', 'medium');
+      const projectOwnerName = approvalVirtualFill('__approval_project_owner', approvalValue('นายฐานทัพ ศิธรกุล'), 'medium');
+      const chiefName = approvalFill('นางสาวศิริลักษณ์ โตสัมฤทธิ์', 'medium');
+      const chiefPosition = approvalFill('หัวหน้าฝ่ายบริหารงานทั่วไป', 'medium');
+      return `
+        <div class="approval-part" id="approval-part-1">
+        <div class="approval-exact-page">
+          <div class="approval-exact-title">แบบขออนุญาตให้จัดซื้อหรือจัดจ้าง</div>
+          <div class="approval-exact-school">โรงเรียนเทพสุวรรณชาญวิทยา</div>
+          <div class="approval-date-line">วันที่ ${day} เดือน ${month} พ.ศ. ${year}</div>
+          <div class="approval-line">เรื่อง&nbsp;&nbsp; ขอจัดซื้อหรือจัดจ้างพัสดุ/ครุภัณฑ์</div>
+          <div class="approval-line">เรียน&nbsp;&nbsp; ผู้อำนวยการสถานศึกษา/หัวหน้าฝ่ายฯ / หัวหน้างานฯ</div>
+          <div class="approval-line approval-indent">ด้วยฝ่าย/กลุ่มสาระการเรียนรู้/กลุ่มงาน ${dept} มีความประสงค์</div>
+          <div class="approval-line">ขอจัดซื้อหรือจัดจ้างพัสดุ/ครุภัณฑ์ เพื่อใช้ในโครงการ ${project}</div>
+          <div class="approval-line">ซึ่งได้รับอนุมัติเงินจากกิจกรรม ${activity}</div>
+          <div class="approval-line">ระยะเวลาเริ่มต้นของโครงการ/กิจกรรม ${startDate} ระยะเวลาสิ้นสุดโครงการ/กิจกรรม ${endDate}</div>
+          <div class="approval-line">โดยได้รับงบประมาณ........................................บาท&nbsp;&nbsp; ใช้ไปแล้ว........................................บาท&nbsp;&nbsp; คงเหลือ........................................บาท</div>
+          <div class="approval-line">ต้องการใช้พัสดุ/ครุภัณฑ์ ภายในวันที่.........เดือน.................... พ.ศ. ...............</div>
+          <div class="approval-line">การจัดหาพัสดุ/ครุภัณฑ์ <span class="approval-box"></span> เห็นควรให้เจ้าหน้าที่พัสดุดำเนินการให้ <span class="approval-box"></span> ดำเนินการเอง ระบุเหตุผล ........................................</div>
+          <div class="approval-line">...............................................................................................................................................................................</div>
+          <div class="approval-line approval-indent">ในกรณี 5,000 บาทขึ้นไป ชื่อผู้ขาย/ผู้รับจ้าง................................................เลขประจำตัวผู้เสียภาษี................................................</div>
+          <div class="approval-line">เอกสารแนบดังนี้ <span class="approval-circle"></span> สำเนาบัตรประชาชนผู้ขาย <span class="approval-circle"></span> สำเนาทะเบียนการค้า <span class="approval-circle"></span> อื่น ๆ................................................</div>
+          <div class="approval-line">ตามรายการดังแนบด้านท้ายนี้</div>
+
+          <div class="approval-line" style="margin-top:14px;">1. ขอจัดซื้อ/จัดจ้างครั้งนี้เป็นเงิน................................................................................................................บาท</div>
+          <div class="approval-line">มีงบประมาณตามแผน/โครงการ/กิจกรรม คงเหลือสุทธิ....................................บาท งบกลางคงเหลือ....................................บาท</div>
+          <div class="approval-line"><span class="approval-box"></span> ใช้งบตามแผน&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="approval-box"></span> ใช้งบกลาง&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="approval-box"></span> งบอื่น ๆ................................................</div>
+
+          <div class="approval-line" style="margin-top:18px;">2. ความคิดเห็นของหัวหน้าแผนงาน&nbsp;&nbsp; <span class="approval-box"></span> อนุมัติ&nbsp;&nbsp;&nbsp;&nbsp; <span class="approval-box"></span> ไม่อนุมัติ&nbsp;&nbsp; ระบุเหตุผล................................................</div>
+          <div class="approval-line" style="text-align:right;">ลงชื่อ..........................................................หัวหน้าแผนงาน</div>
+          <div class="approval-line" style="text-align:right;">(${headName})</div>
+          <div class="approval-line" style="text-align:right;">วันที่..............เดือน................................ พ.ศ. ...................</div>
+
+          <div class="approval-line" style="margin-top:18px;">3. ความคิดเห็นของเจ้าหน้าที่การเงิน&nbsp;&nbsp; <span class="approval-box"></span> อนุมัติ&nbsp;&nbsp;&nbsp;&nbsp; <span class="approval-box"></span> ไม่อนุมัติ&nbsp;&nbsp; ระบุเหตุผล................................................</div>
+          <div class="approval-line" style="text-align:right;">ลงชื่อ..........................................................เจ้าหน้าที่การเงิน</div>
+          <div class="approval-line" style="text-align:right;">(${financeName})</div>
+          <div class="approval-line" style="text-align:right;">วันที่..............เดือน................................ พ.ศ. ...................</div>
+
+          <div class="approval-line" style="margin-top:18px;">4. ความคิดเห็นของผู้อำนวยการสถานศึกษา&nbsp;&nbsp; <span class="approval-box"></span> อนุมัติ&nbsp;&nbsp;&nbsp;&nbsp; <span class="approval-box"></span> ไม่อนุมัติ&nbsp;&nbsp; ระบุเหตุผล................................................</div>
+          <div class="approval-line" style="text-align:right;">ลงชื่อ..........................................................ผู้อำนวยการ</div>
+          <div class="approval-line" style="text-align:right;">(นางธนภร ธรรม์รพี)</div>
+          <div class="approval-line" style="text-align:right;">วันที่..............เดือน................................ พ.ศ. ...................</div>
+
+          <div class="approval-signatures">
+            <div>
+              <div>ลงชื่อ................................................ผู้รับผิดชอบโครงการ</div>
+              <div>(${projectOwnerName})</div>
+            </div>
+            <div>
+              <div>ลงชื่อ................................................เจ้าหน้าที่พัสดุ</div>
+              <div>(${officerName})</div>
+            </div>
+          </div>
+          <div style="text-align:center;margin-top:16px;">
+            <div>ลงชื่อ..........................................................</div>
+            <div>(${chiefName})</div>
+            <div>${chiefPosition}</div>
+          </div>
+        </div>
+        </div>
+        <div class="approval-part" id="approval-part-2">
+          ${buildApprovalAttachmentPreview()}
+        </div>
+      `;
+    }
+
+    function renderApprovalFields() {
+      const selected = selectedApprovalTemplate();
+      approvalFields.innerHTML = '';
+      if (!selected) {
+        approvalFields.innerHTML = '<div class="empty">ไม่พบไฟล์แบบฟอร์ม</div>';
+        return;
+      }
+      selected.fields.forEach((field, index) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'control';
+        wrap.innerHTML = `
+          <label for="${approvalInputId(index)}"></label>
+          <input id="${approvalInputId(index)}" data-key="">
+        `;
+        wrap.querySelector('label').textContent = approvalFieldLabel(field.default);
+        const input = wrap.querySelector('input');
+        input.dataset.key = field.key;
+        input.placeholder = field.default;
+        input.value = field.default;
+        input.addEventListener('input', () => {
+          approvalCleared = false;
+          renderApprovalPreview();
+        });
+        approvalFields.appendChild(wrap);
+        if (field.default === 'นายฐานทัพ ศิธรกุล') {
+          [
+            ['__approval_project_owner', 'ชื่อผู้รับผิดชอบโครงการ'],
+            ['__approval_requester', 'ชื่อผู้ขอซื้อ/จ้าง']
+          ].forEach(([key, label]) => {
+            const extraWrap = document.createElement('div');
+            extraWrap.className = 'control';
+            extraWrap.innerHTML = `
+              <label></label>
+              <input data-virtual-key="">
+            `;
+            extraWrap.querySelector('label').textContent = label;
+            const extraInput = extraWrap.querySelector('input');
+            extraInput.dataset.virtualKey = key;
+            extraInput.placeholder = field.default;
+            extraInput.value = field.default;
+            extraInput.addEventListener('input', () => {
+              approvalCleared = false;
+              renderApprovalPreview();
+            });
+            approvalFields.appendChild(extraWrap);
+          });
+        }
+      });
+      renderApprovalItems();
+      renderApprovalPreview();
+    }
+
+    async function loadApprovalPreview() {
+      if (!approvalTemplateSelect.value) return;
+      approvalPreview.innerHTML = buildApprovalExactPreview();
+      renderApprovalPreview();
+    }
+
+    function collectApprovalReplacements() {
+      const replacements = {};
+      approvalFields.querySelectorAll('input[data-key]').forEach(input => {
+        replacements[input.dataset.key] = input.value;
+      });
+      approvalFields.querySelectorAll('input[data-virtual-key]').forEach(input => {
+        replacements[input.dataset.virtualKey] = input.value;
+      });
+      replacements.__items = JSON.stringify(approvalItems);
+      return replacements;
+    }
+
+    function clearApprovalOriginalText() {
+      approvalCleared = true;
+      approvalFields.querySelectorAll('input[data-key]').forEach(input => {
+        input.value = '';
+      });
+      approvalFields.querySelectorAll('input[data-virtual-key]').forEach(input => {
+        input.value = '';
+      });
+      approvalItems = [{ name: '', detail: '', qty: '', unit: '', price: '', amount: '', note: '' }];
+      renderApprovalItems();
+      approvalPreview.querySelectorAll('.red-fill[data-red-key]').forEach(span => {
+        span.textContent = '';
+      });
+      refreshApprovalPreview();
+      showToast('ล้างข้อความเดิมของแบบอนุมัติแล้ว');
+    }
+
+    async function downloadApprovalDocx() {
+      approvalDownloadBtn.disabled = true;
+      approvalDownloadBtn.textContent = 'กำลังสร้างไฟล์...';
+      try {
+        const res = await fetch('/api/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            template: approvalTemplateSelect.value,
+            filename: approvalFilename.value,
+            replacements: collectApprovalReplacements()
+          })
+        });
+        if (!res.ok) throw new Error('generate failed');
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = approvalFilename.value || 'แบบขออนุญาตให้จัดซื้อหรือจัดจ้าง-แก้ไขแล้ว.docx';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('ดาวน์โหลดไฟล์ Word แล้ว');
+      } catch (error) {
+        showToast('สร้างไฟล์ไม่สำเร็จ');
+      } finally {
+        approvalDownloadBtn.disabled = false;
+        approvalDownloadBtn.textContent = 'ดาวน์โหลด Word';
+      }
+    }
+
+    function toNumber(value) {
+      const parsed = Number(String(value).replace(/,/g, ''));
+      return Number.isFinite(parsed) ? parsed : 0;
+    }
+
+    function itemTotal(item) {
+      return toNumber(item.qty) * toNumber(item.price);
+    }
+
+    function grandTotal() {
+      return items.reduce((sum, item) => sum + itemTotal(item), 0);
+    }
+
+    function productTotalBeforeVat() {
+      return Math.max(0, grandTotal() - toNumber(vatAmount));
+    }
+
+    function syncItemSummaryInputs() {
+      document.querySelectorAll('.items-grand-total').forEach(input => {
+        input.value = money.format(productTotalBeforeVat());
+      });
+      document.querySelectorAll('.items-vat-input').forEach(input => {
+        input.value = vatAmount;
+      });
+    }
+
+    function bahtText(value) {
+      const totalSatang = Math.round((Number(value) || 0) * 100);
+      const baht = Math.floor(totalSatang / 100);
+      const satang = totalSatang % 100;
+      return `${thaiNumberText(baht)}บาท${satang ? `${thaiNumberText(satang)}สตางค์` : 'ถ้วน'}`;
+    }
+
+    function thaiNumberText(value) {
+      const number = Math.max(0, Math.floor(Number(value) || 0));
+      if (number === 0) return 'ศูนย์';
+      const digits = ['ศูนย์', 'หนึ่ง', 'สอง', 'สาม', 'สี่', 'ห้า', 'หก', 'เจ็ด', 'แปด', 'เก้า'];
+      const units = ['', 'สิบ', 'ร้อย', 'พัน', 'หมื่น', 'แสน'];
+      const readChunk = chunk => {
+        const text = String(chunk);
+        let out = '';
+        [...text].forEach((char, index) => {
+          const digit = Number(char);
+          const pos = text.length - index - 1;
+          if (!digit) return;
+          if (pos === 0 && digit === 1 && text.length > 1) out += 'เอ็ด';
+          else if (pos === 1 && digit === 1) out += 'สิบ';
+          else if (pos === 1 && digit === 2) out += 'ยี่สิบ';
+          else out += digits[digit] + units[pos];
+        });
+        return out;
+      };
+      const millions = Math.floor(number / 1000000);
+      const rest = number % 1000000;
+      return (millions ? `${thaiNumberText(millions)}ล้าน` : '') + (rest ? readChunk(rest) : '');
+    }
+
+    function findField(predicate) {
+      const selected = selectedTemplate();
+      return selected ? selected.fields.find(predicate) : null;
+    }
+
+    function renderItems() {
+      const containers = [itemsEl, document.getElementById('inlineItems'), document.getElementById('inlineRequisitionItems')].filter(Boolean);
+      containers.forEach(container => {
+        container.innerHTML = '';
+      });
+      containers.forEach(container => items.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.dataset.index = String(index);
+        card.innerHTML = `
+          <div class="item-top">
+            <span>รายการที่ ${index + 1}</span>
+            <button class="remove-btn" type="button">ลบ</button>
+          </div>
+          <div class="control">
+            <label>ชื่อพัสดุ</label>
+            <input data-field="name" value="">
+          </div>
+          <div class="grid-2">
+            <div class="control">
+              <label>จำนวน</label>
+              <input data-field="qty" value="">
+            </div>
+            <div class="control">
+              <label>หน่วย</label>
+              <input data-field="unit" value="">
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="control">
+              <label>ราคา/หน่วย</label>
+              <input data-field="price" value="">
+            </div>
+            <div class="control">
+              <label>รวมเงิน</label>
+              <input data-field="total" value="" readonly>
+            </div>
+          </div>
+        `;
+        card.querySelector('[data-field="name"]').value = item.name;
+        card.querySelector('[data-field="qty"]').value = item.qty;
+        card.querySelector('[data-field="unit"]').value = item.unit;
+        card.querySelector('[data-field="price"]').value = item.price;
+        card.querySelector('[data-field="total"]').value = money.format(itemTotal(item));
+        card.querySelectorAll('input:not([readonly])').forEach(input => {
+          input.addEventListener('input', () => {
+            redCleared = false;
+            item[input.dataset.field] = input.value;
+            syncAdvancedFields();
+            card.querySelector('[data-field="total"]').value = money.format(itemTotal(item));
+            document.querySelectorAll(`.item-card[data-index="${index}"] [data-field="${CSS.escape(input.dataset.field)}"]`).forEach(peer => {
+              if (peer !== input) peer.value = input.value;
+            });
+            document.querySelectorAll(`.item-card[data-index="${index}"] [data-field="total"]`).forEach(totalInput => {
+              totalInput.value = money.format(itemTotal(item));
+            });
+            syncItemSummaryInputs();
+            renderPreview();
+          });
+        });
+        card.querySelector('.remove-btn').addEventListener('click', () => {
+          items.splice(index, 1);
+          if (!items.length) items.push({ name: '', qty: '', unit: '', price: '' });
+          renderItems();
+          syncAdvancedFields();
+          renderPreview();
+        });
+        container.appendChild(card);
+      }));
+      containers.forEach(container => {
+        const summary = document.createElement('div');
+        summary.className = 'control';
+        summary.innerHTML = `
+          <label>&#3619;&#3634;&#3588;&#3634;&#3626;&#3636;&#3609;&#3588;&#3657;&#3634;</label>
+          <input class="items-grand-total" value="${money.format(productTotalBeforeVat())}" readonly>
+          <label>&#3616;&#3634;&#3625;&#3637;&#3617;&#3641;&#3621;&#3588;&#3656;&#3634;&#3648;&#3614;&#3636;&#3656;&#3617;</label>
+          <input class="items-vat-input" value="${vatAmount}" inputmode="decimal">
+        `;
+        summary.querySelector('.items-vat-input').addEventListener('input', event => {
+          redCleared = false;
+          vatAmount = event.target.value;
+          syncItemSummaryInputs();
+          syncAdvancedFields();
+          renderPreview();
+        });
+        container.appendChild(summary);
+      });
+    }
+
+    function renderPreview() {
+      fieldsEl.querySelectorAll('input[data-key]').forEach(input => {
+        formPreview.querySelectorAll(`[data-red-key="${CSS.escape(input.dataset.key)}"]`).forEach(span => {
+          span.textContent = input.value;
+        });
+      });
+      applyProcurementSubjectToPreview();
+      if (redCleared) return;
+      expandItemRows();
+      applyItemCountToPreview();
+      applyDocumentBookNumbersToPreview();
+      formPreview.querySelectorAll('.word-p').forEach(paragraph => {
+        const text = paragraph.textContent.replace(/\s+/g, '');
+        if (text.startsWith('ได้รับเงินจาก') && text.includes('ดังรายการต่อไปนี้')) {
+          paragraph.textContent = `ได้รับเงินจาก${receiptFrom.value} ดังรายการต่อไปนี้`;
+        }
+      });
+      applyTaxActualTotalToPreview();
+    }
+
+    function applyItemCountToPreview() {
+      formPreview.querySelectorAll('.word-p').forEach(paragraph => {
+        const compactText = paragraph.textContent.replace(/\s+/g, '');
+        if (!compactText.includes('จำนวน') || !compactText.includes('รายการ')) return;
+        const span = [...paragraph.querySelectorAll('.red-fill[data-red-key]')]
+          .find(node => (node.dataset.redKey || '').trim() === '1');
+        if (span) span.textContent = String(items.length);
+      });
+    }
+
+    function applyDocumentBookNumbersToPreview() {
+      const deliveryValue = deliveryNo.value || '';
+      const bookValue = bookNo.value || '';
+      formPreview.querySelectorAll('.word-p').forEach(paragraph => {
+        const compactText = paragraph.textContent.replace(/\s+/g, '');
+        if (!compactText.includes('เลขที่') || !compactText.includes('เล่มที่')) return;
+        const spans = [...paragraph.querySelectorAll('.red-fill[data-red-key]')]
+          .filter(span => (span.dataset.redKey || '').trim() === '1');
+        if (spans.length < 2) return;
+        spans[0].textContent = deliveryValue;
+        spans[1].textContent = bookValue;
+      });
+    }
+
+    function applyTaxActualTotalToPreview() {
+      const actualTotal = netAfterWithholding();
+      const actualParts = splitMoney(actualTotal);
+      formPreview.querySelectorAll('.word-p').forEach(paragraph => {
+        const compactText = paragraph.textContent.replace(/\s+/g, '');
+        if (!compactText.includes('หักภาษี') || !compactText.includes('คงจ่ายจริง')) return;
+        const spans = [...paragraph.querySelectorAll('.red-fill[data-red-key]')];
+        const taxIndex = spans.findIndex(span => (span.dataset.redKey || '').trim() === '-');
+        if (taxIndex >= 0) spans[taxIndex].textContent = withholdingDisplay();
+        const amountSpan = spans.slice(Math.max(taxIndex + 1, 0)).find(span => (span.dataset.redKey || '').trim() === '300');
+        if (amountSpan) amountSpan.textContent = actualParts.baht;
+        const textSpan = spans.slice(Math.max(taxIndex + 1, 0)).find(span => (span.dataset.redKey || '').includes('สามร้อยบาทถ้วน'));
+        if (textSpan) textSpan.textContent = bahtText(actualTotal);
+      });
+    }
+
+    function procurementSubjectText() {
+      return procurementMode.value === 'hire' ? 'เรื่อง  รายงานขอจ้าง' : 'เรื่อง  รายงานขอซื้อพัสดุ';
+    }
+
+    function applyProcurementSubjectToPreview() {
+      formPreview.querySelectorAll('.word-p').forEach(paragraph => {
+        const compact = paragraph.textContent.replace(/\s+/g, '');
+        if (compact === 'เรื่องรายงานขอซื้อพัสดุ' || compact === 'เรื่องรายงานขอจ้าง') {
+          paragraph.textContent = procurementSubjectText();
+        }
+      });
+    }
+
+    function itemTextForKey(key, item, index) {
+      const trimmed = key.trim();
+      if (trimmed === '1') return String(index + 1);
+      if (key.includes('GASOHOL') || key.includes('ผลิตภัณฑ์')) return item.name || '';
+      if (key.includes('6.670')) return item.qty ? `${item.qty} ${item.unit}`.trim() : '';
+      if (trimmed === 'ลิตร') return item.unit || '';
+      if (trimmed === '44') return splitMoney(toNumber(item.price)).baht;
+      if (trimmed === '95') return splitMoney(toNumber(item.price)).satang;
+      if (trimmed === '300') return splitMoney(itemTotal(item)).baht;
+      if (trimmed === '00') return splitMoney(itemTotal(item)).satang;
+      return null;
+    }
+
+    function applyItemToRow(row, item, index) {
+      row.querySelectorAll('.red-fill[data-red-key]').forEach(span => {
+        const value = itemTextForKey(span.dataset.redKey || '', item, index);
+        if (value !== null) span.textContent = value;
+      });
+    }
+
+    function expandItemRows() {
+      formPreview.querySelectorAll('tr[data-generated-item-row="1"]').forEach(row => row.remove());
+      formPreview.querySelectorAll('tr[data-item-template-row="1"]').forEach(row => {
+        applyItemToRow(row, items[0] || { name: '', qty: '', unit: '', price: '' }, 0);
+      });
+
+      const templateRows = [...formPreview.querySelectorAll('.word-table tr')].filter(row => {
+        if (row.dataset.generatedItemRow === '1') return false;
+        return [...row.querySelectorAll('.red-fill[data-red-key]')].some(span => {
+          const key = span.dataset.redKey || '';
+          return key.includes('GASOHOL') || key.includes('ผลิตภัณฑ์');
+        });
+      });
+
+      templateRows.forEach(row => {
+        row.dataset.itemTemplateRow = '1';
+        applyItemToRow(row, items[0] || { name: '', qty: '', unit: '', price: '' }, 0);
+        let anchor = row;
+        items.slice(1).forEach((item, offset) => {
+          const clone = row.cloneNode(true);
+          clone.dataset.generatedItemRow = '1';
+          delete clone.dataset.itemTemplateRow;
+          applyItemToRow(clone, item, offset + 1);
+          anchor.insertAdjacentElement('afterend', clone);
+          anchor = clone;
+        });
+      });
+    }
+
+    function setupSectionPages() {
+      const children = [...formPreview.childNodes];
+      const pages = [];
+      let currentPage = null;
+      children.forEach(node => {
+        if (node.nodeType === 1 && node.classList.contains('section-divider')) {
+          const label = node.textContent.trim().replace(/\s+/g, ' ');
+          const page = document.createElement('section');
+          page.className = 'section-page';
+          page.dataset.sectionId = `section-${pages.length + 1}`;
+          page.dataset.sectionTitle = label;
+          formPreview.insertBefore(page, node);
+          page.appendChild(node);
+          pages.push(page);
+          currentPage = page;
+          return;
+        }
+        if (currentPage) {
+          currentPage.appendChild(node);
+        }
+      });
+
+      if (!pages.length) {
+        sectionTabs.innerHTML = '';
+        return;
+      }
+
+      if (!pages.some(page => page.dataset.sectionId === activeSection)) {
+        activeSection = pages[0].dataset.sectionId;
+      }
+
+      sectionTabs.innerHTML = '';
+      pages.forEach(page => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'section-tab';
+        button.dataset.sectionId = page.dataset.sectionId;
+        button.textContent = page.dataset.sectionTitle;
+        button.addEventListener('click', () => switchSection(page.dataset.sectionId));
+        sectionTabs.appendChild(button);
+      });
+      switchSection(activeSection);
+    }
+
+    function switchSection(sectionId) {
+      activeSection = sectionId;
+      formPreview.querySelectorAll('.section-page').forEach(page => {
+        page.classList.toggle('active', page.dataset.sectionId === sectionId);
+      });
+      sectionTabs.querySelectorAll('.section-tab').forEach(button => {
+        button.classList.toggle('active', button.dataset.sectionId === sectionId);
+      });
+    }
+
+    function inputId(index) {
+      return `field-${index}`;
+    }
+
+    function setAdvancedValue(field, value) {
+      if (!field) return;
+      const input = fieldsEl.querySelector(`input[data-key="${CSS.escape(field.key)}"]`);
+      if (input) input.value = value;
+    }
+
+    function splitMoney(value) {
+      const fixed = money.format(value);
+      const [baht, satang = '00'] = fixed.split('.');
+      return { baht, satang };
+    }
+
+    function inlineMoney(value) {
+      const fixed = money.format(toNumber(value));
+      return fixed.endsWith('.00') ? fixed.slice(0, -3) : fixed;
+    }
+
+    function withholdingValue() {
+      return toNumber(withholdingTax.value);
+    }
+
+    function withholdingDisplay() {
+      const raw = (withholdingTax.value || '').trim();
+      return raw && raw !== '-' ? inlineMoney(raw) : '-';
+    }
+
+    function netAfterWithholding() {
+      return Math.max(0, grandTotal() - withholdingValue());
+    }
+
+    function requisitionDocNo() {
+      const value = (docNo.value || '').trim();
+      if (!value) return '';
+      return value.startsWith('จ') ? value : `จ${value}`;
+    }
+
+    function inspectionReceiptCode() {
+      const value = (docNo.value || '').trim();
+      if (!value) return '';
+      const clean = value.replace(/^[รจ]\s*/, '').trim();
+      const match = clean.match(/^(.+?)\/(\d{2,4})$/);
+      if (!match) return `ร ${clean}`;
+      const numberPart = match[1].trim();
+      const yearPart = match[2].trim();
+      const shortYear = yearPart.length > 2 ? yearPart.slice(-2) : yearPart;
+      return `ร ${numberPart}/${shortYear}`;
+    }
+
+    function syncBoundInputs(bind, value) {
+      document.querySelectorAll(`[data-bind="${CSS.escape(bind)}"]`).forEach(input => {
+        input.value = value;
+      });
+    }
+
+    function syncAdvancedFields() {
+      const selected = selectedTemplate();
+      if (!selected) return;
+      if (redCleared) return;
+
+      const joinedNames = items.map(item => item.name).join('\n');
+      const joinedQty = items.map(item => item.qty ? `${item.qty} ${item.unit}`.trim() : '').join('\n');
+      const joinedUnits = items.map(item => item.unit).join('\n');
+      const joinedPrice = items.map(item => money.format(toNumber(item.price))).join('\n');
+      const joinedNumbers = items.map((_, index) => String(index + 1)).join('\n');
+      const finalTotal = grandTotal();
+      const finalTotalParts = splitMoney(finalTotal);
+      const vatValue = toNumber(vatAmount);
+      const vatParts = splitMoney(vatValue);
+      const productParts = splitMoney(Math.max(0, finalTotal - vatValue));
+      const receiptCodeValue = inspectionReceiptCode();
+      const receiptNameAddress = `${receiptPayee.value} ${receiptAddress.value}`.trim();
+      const requisitionerFull = `${requisitionerName.value} ${requisitionerPosition.value}`.trim();
+
+      receiptCode.value = receiptCodeValue;
+      syncBoundInputs('receiptCode', receiptCodeValue);
+
+      setAdvancedValue(findField(f => f.default === '60/2569'), docNo.value);
+      setAdvancedValue(findField(f => f.default.includes('พฤษภาคม') && f.default.includes('2569')), docDate.value);
+      setAdvancedValue(findField(f => f.default.includes('อาคารสถานที่') && f.default.includes('ฝ่าย')), department.value);
+      setAdvancedValue(findField(f => f.default.includes('โครงการ') || f.default.includes('บริหารทั่วไป')), project.value);
+      setAdvancedValue(findField(f => f.default.includes('กิจกรรม') || f.default.includes('บริเวณโดยรอบ')), activity.value);
+      setAdvancedValue(findField(f => f.default.includes('บริษัท')), vendor.value);
+      setAdvancedValue(findField(f => f.default.includes('ร้าน ฮ เจริญดำเนิน')), vendor.value);
+      setAdvancedValue(findField(f => f.default.includes('ร 60/69')), receiptCodeValue);
+      setAdvancedValue(findField(f => f.default === 'จ60/2569'), requisitionDocNo());
+      setAdvancedValue(findField(f => f.default === '10 มิถุนายน 2569'), docDate.value);
+      setAdvancedValue(findField(f => f.default.includes('อุดหนุน')), `${fundingType.value} จำนวน ${finalTotalParts.baht} บาท`);
+      setAdvancedValue(findField(f => f.default.includes('ชัชชัย') || f.default.includes('โพธิ์สุวรรณ')), inspectorName.value);
+      setAdvancedValue(findField(f => f.default.includes('GASOHOL') || f.default.includes('ผลิตภัณฑ์')), joinedNames);
+      setAdvancedValue(findField(f => f.default.includes('6.670')), joinedQty);
+      setAdvancedValue(findField(f => f.default === 'ลิตร'), joinedUnits);
+      setAdvancedValue(findField(f => f.default === '44'), joinedPrice);
+      setAdvancedValue(findField(f => f.default === '280'), productParts.baht);
+      setAdvancedValue(findField(f => f.default === '37'), productParts.satang);
+      setAdvancedValue(findField(f => f.default === '19'), vatParts.baht);
+      setAdvancedValue(findField(f => f.default === '63'), vatParts.satang);
+      setAdvancedValue(findField(f => f.default === '300'), finalTotalParts.baht);
+      setAdvancedValue(findField(f => f.default === '00'), finalTotalParts.satang);
+      setAdvancedValue(findField(f => f.default === '230'), finalTotalParts.baht);
+      setAdvancedValue(findField(f => f.default.includes('สามร้อยบาทถ้วน')), bahtText(finalTotal));
+      setAdvancedValue(findField(f => f.default.includes('300.00')), `${money.format(finalTotal)} บาท (${bahtText(finalTotal)})`);
+      setAdvancedValue(findField(f => f.default.trim() === '-'), withholdingDisplay());
+      setAdvancedValue(findField(f => f.default.includes('นายฐานทัพ') && f.default.includes('75110')), receiptNameAddress);
+      setAdvancedValue(findField(f => f.default.includes('ตามใบกำกับภาษี')), receiptMaterialRef.value);
+      setAdvancedValue(findField(f => f.default.includes('นายฐานทัพ') && f.default.includes('หัวหน้างานอาคารสถานที่')), requisitionerFull);
+      setAdvancedValue(findField(f => f.default === 'นายฐานทัพ ศิธรกุล'), requisitionerName.value);
+      setAdvancedValue(findField(f => f.default === 'หัวหน้างานอาคารสถานที่'), requisitionerPosition.value);
+    }
+
+    function renderFields() {
+      const selected = selectedTemplate();
+      fieldsEl.innerHTML = '';
+      if (!selected) {
+        fieldsEl.innerHTML = '<div class="empty">ไม่พบไฟล์ต้นแบบ</div>';
+        return;
+      }
+      filenameEl.value = selected.name.replace(/\.docx$/i, '-แก้ไขแล้ว.docx');
+      selected.fields.forEach((field, index) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'field';
+        wrap.innerHTML = `
+          <label class="field-label" for="${inputId(index)}">
+            <span class="old-value"></span>
+            <span class="count">${field.count} จุด</span>
+          </label>
+          <input id="${inputId(index)}" data-key="" value="">
+          <div class="limit"></div>
+        `;
+        wrap.querySelector('.old-value').textContent = field.default;
+        const input = wrap.querySelector('input');
+        const limit = wrap.querySelector('.limit');
+        input.dataset.key = field.key;
+        input.value = field.default;
+        input.addEventListener('input', renderPreview);
+        const updateLimit = () => {
+          limit.textContent = `${input.value.length} ตัวอักษร`;
+        };
+        input.addEventListener('input', updateLimit);
+        updateLimit();
+        fieldsEl.appendChild(wrap);
+      });
+      syncAdvancedFields();
+    }
+
+    function inlineInput(label, bind, type = 'text') {
+      return `
+        <div class="control">
+          <label>${label}</label>
+          <input type="${type}" data-bind="${bind}">
+        </div>
+      `;
+    }
+
+    function inlinePanel(title, innerHtml) {
+      const panel = document.createElement('div');
+      panel.className = 'inline-editor';
+      panel.innerHTML = `<p class="inline-editor-title">${title}</p>${innerHtml}`;
+      return panel;
+    }
+
+    function syncProcurementModeButtons(root = document) {
+      root.querySelectorAll('[data-mode-group="procurementMode"]').forEach(group => {
+        group.querySelectorAll('[data-mode-value]').forEach(button => {
+          button.classList.toggle('active', button.dataset.modeValue === procurementMode.value);
+          button.onclick = () => {
+            procurementMode.value = button.dataset.modeValue;
+            document.querySelectorAll('[data-mode-group="procurementMode"] [data-mode-value]').forEach(peer => {
+              peer.classList.toggle('active', peer.dataset.modeValue === procurementMode.value);
+            });
+            procurementMode.dispatchEvent(new Event('input', { bubbles: true }));
+          };
+        });
+      });
+    }
+
+    function bindInlineEditors(root = document) {
+      syncProcurementModeButtons(root);
+      root.querySelectorAll('[data-bind]').forEach(input => {
+        const source = document.getElementById(input.dataset.bind);
+        if (!source) return;
+        input.value = source.value;
+        const syncInput = () => {
+          source.value = input.value;
+          root.querySelectorAll(`[data-bind="${CSS.escape(input.dataset.bind)}"]`).forEach(peer => {
+            if (peer !== input) peer.value = input.value;
+          });
+          source.dispatchEvent(new Event('input', { bubbles: true }));
+        };
+        input.addEventListener('input', syncInput);
+        input.addEventListener('change', syncInput);
+      });
+      root.querySelectorAll('[data-action="download"]').forEach(button => {
+        button.addEventListener('click', downloadDocx);
+      });
+      root.querySelectorAll('[data-action="save-record"]').forEach(button => {
+        button.addEventListener('click', saveProcurementRecord);
+      });
+    }
+
+    function addPanelAfterDivider(matchText, panel) {
+      const divider = [...formPreview.querySelectorAll('.section-divider')].find(node => {
+        return node.textContent.includes(matchText);
+      });
+      if (divider) divider.insertAdjacentElement('afterend', panel);
+    }
+
+    function injectSectionEditors() {
+      formPreview.querySelectorAll('.inline-editor').forEach(node => node.remove());
+
+      addPanelAfterDivider('1.', inlinePanel('กรอกส่วนที่ 1: บันทึกข้อความ', `
+        <div class="control">
+          <label>ประเภทงาน</label>
+          <div class="mode-buttons" data-mode-group="procurementMode">
+            <button class="mode-btn" type="button" data-mode-value="purchase">จัดซื้อ</button>
+            <button class="mode-btn" type="button" data-mode-value="hire">จัดจ้าง</button>
+          </div>
+        </div>
+        <div class="grid-2">
+          ${inlineInput('เลขที่', 'docNo')}
+          ${inlineInput('วันที่', 'docDate')}
+        </div>
+        ${inlineInput('กลุ่มงาน / ฝ่าย', 'department')}
+        ${inlineInput('โครงการ', 'project')}
+        ${inlineInput('กิจกรรม', 'activity')}
+        <div class="grid-2">
+          ${inlineInput('ประเภทเงิน', 'fundingType')}
+          ${inlineInput('ผู้ตรวจรับพัสดุ', 'inspectorName')}
+        </div>
+        <div class="items-title">
+          <h3>รายละเอียดพัสดุที่จะซื้อ</h3>
+          <button class="small-btn" id="inlineAddItemBtn" type="button">+ เพิ่ม</button>
+        </div>
+        <div id="inlineItems"></div>
+      `));
+
+      addPanelAfterDivider('2.', inlinePanel('กรอกส่วนที่ 2: ใบตรวจรับพัสดุ', `
+        <div class="grid-3">
+          ${inlineInput('เลขที่ใบตรวจรับพัสดุ', 'receiptCode')}
+          ${inlineInput('เลขที่', 'deliveryNo')}
+          ${inlineInput('เล่มที่', 'bookNo')}
+        </div>
+        <div class="grid-2">
+          ${inlineInput('วันที่ตรวจรับ', 'docDate')}
+          ${inlineInput('ผู้ขาย / บริษัท', 'vendor')}
+        </div>
+        ${inlineInput('หักภาษี ณ ที่จ่าย', 'withholdingTax')}
+        ${inlineInput('ชื่อผู้ตรวจรับพัสดุ', 'inspectorName')}
+      `));
+
+      addPanelAfterDivider('3.', inlinePanel('กรอกส่วนที่ 3: ใบสำคัญรับเงิน', `
+        <div class="grid-2">
+          ${inlineInput('วันที่', 'docDate')}
+          ${inlineInput('ผู้ขาย / บริษัท', 'vendor')}
+        </div>
+        <div class="grid-2">
+          ${inlineInput('ข้าพเจ้าชื่อ', 'receiptPayee')}
+          ${inlineInput('ได้รับเงินจาก', 'receiptFrom')}
+        </div>
+        ${inlineInput('ที่อยู่', 'receiptAddress')}
+        ${inlineInput('ได้รับเงินค่าวัสดุตาม', 'receiptMaterialRef')}
+      `));
+
+      addPanelAfterDivider('4.', inlinePanel('กรอกส่วนที่ 4: ใบเบิกพัสดุ', `
+        <div class="grid-2">
+          ${inlineInput('เลขที่เอกสาร', 'docNo')}
+          ${inlineInput('วันที่', 'docDate')}
+        </div>
+        <div class="grid-2">
+          ${inlineInput('ชื่อผู้เบิก', 'requisitionerName')}
+          ${inlineInput('ตำแหน่ง', 'requisitionerPosition')}
+        </div>
+        ${inlineInput('กิจกรรม / ใช้สำหรับ', 'activity')}
+        <div class="items-title">
+          <h3>รายการเบิก</h3>
+          <button class="small-btn" id="inlineAddRequisitionItemBtn" type="button">+ เพิ่ม</button>
+        </div>
+        <div id="inlineRequisitionItems"></div>
+      `));
+
+      addPanelAfterDivider('5.', inlinePanel('กรอกส่วนที่ 5: ใบสำรองเงิน', `
+        <div class="grid-2">
+          ${inlineInput('วันที่', 'docDate')}
+          ${inlineInput('ผู้ขาย / ร้านค้า', 'vendor')}
+        </div>
+        <div class="inline-editor-actions">
+          <button class="small-btn" data-action="save-record" type="button">บันทึกไฟล์เข้าคลัง</button>
+          <button class="small-btn" data-action="download" type="button">ดาวน์โหลด Word</button>
+        </div>
+      `));
+
+      bindInlineEditors(formPreview);
+      const inlineAddItemBtn = document.getElementById('inlineAddItemBtn');
+      if (inlineAddItemBtn) {
+        inlineAddItemBtn.addEventListener('click', () => {
+          redCleared = false;
+          items.push({ name: '', qty: '', unit: 'ชิ้น', price: '0' });
+          renderItems();
+          bindInlineEditors(formPreview);
+          renderPreview();
+          syncAdvancedFields();
+        });
+      }
+      const inlineAddRequisitionItemBtn = document.getElementById('inlineAddRequisitionItemBtn');
+      if (inlineAddRequisitionItemBtn) {
+        inlineAddRequisitionItemBtn.addEventListener('click', () => {
+          redCleared = false;
+          items.push({ name: '', qty: '', unit: 'ชิ้น', price: '0' });
+          renderItems();
+          bindInlineEditors(formPreview);
+          renderPreview();
+          syncAdvancedFields();
+        });
+      }
+    }
+
+    async function loadTemplates() {
+      try {
+        const res = await fetch('/api/templates');
+        const data = await res.json();
+        templates = data.templates || [];
+        templateSelect.innerHTML = '';
+        templates.forEach(template => {
+          const option = document.createElement('option');
+          option.value = template.name;
+          option.textContent = template.name;
+          templateSelect.appendChild(option);
+        });
+        approvalTemplateSelect.innerHTML = '';
+        templates.forEach(template => {
+          const option = document.createElement('option');
+          option.value = template.name;
+          option.textContent = template.name;
+          approvalTemplateSelect.appendChild(option);
+        });
+        const approvalTemplate =
+          templates.find(template => template.name === 'แบบขออนุญาตให้จัดซื้อหรือจัดจ้าง.docx') ||
+          templates.find(template => template.name.includes('แบบขออนุญาตให้จัดซื้อหรือจัดจ้าง'));
+        if (approvalTemplate) {
+          approvalTemplateSelect.value = approvalTemplate.name;
+          approvalFilename.value = approvalTemplate.name.replace(/\.docx$/i, '-แก้ไขแล้ว.docx');
+        }
+        await loadFormPreview();
+        await loadApprovalPreview();
+        injectSectionEditors();
+        setupSectionPages();
+        renderFields();
+        renderApprovalFields();
+        renderItems();
+        renderPreview();
+      } catch (error) {
+        fieldsEl.innerHTML = '<div class="empty">ยังเชื่อมต่อ server ไม่ได้</div>';
+        showToast('ยังเชื่อมต่อ server ไม่ได้');
+      }
+    }
+
+    async function loadFormPreview() {
+      const res = await fetch('/api/form-preview');
+      const data = await res.json();
+      formPreview.innerHTML = data.html || '<div class="empty">ไม่พบเนื้อหาฟอร์ม</div>';
+    }
+
+    function collectReplacements() {
+      if (!redCleared) syncAdvancedFields();
+      const replacements = {};
+      fieldsEl.querySelectorAll('input[data-key]').forEach(input => {
+        replacements[input.dataset.key] = input.value;
+      });
+      if (!redCleared) {
+        const taxActualTotal = netAfterWithholding();
+        replacements.__procurement_mode = procurementMode.value;
+        replacements.__delivery_no = deliveryNo.value;
+        replacements.__book_no = bookNo.value;
+        replacements.__withholding_tax = withholdingDisplay();
+        replacements.__withholding_actual_baht = splitMoney(taxActualTotal).baht;
+        replacements.__withholding_actual_text = bahtText(taxActualTotal);
+        replacements.__receipt_from = receiptFrom.value;
+        replacements.__item_count = String(items.length);
+        replacements.__item_numbers = items.map((_, index) => String(index + 1)).join('\n');
+        replacements.__items = JSON.stringify(items);
+      }
+      return replacements;
+    }
+
+    function fiscalYearFromForm() {
+      const docNoText = docNo.value || '';
+      const slashYearMatch = docNoText.match(/\/\s*((?:25|26)\d{2}|\d{2})\b/);
+      if (slashYearMatch) {
+        const yearText = slashYearMatch[1];
+        return yearText.length === 2 ? String(2500 + Number(yearText)) : yearText;
+      }
+      const source = `${docDate.value || ''} ${docNoText}`;
+      const yearMatch = source.match(/25\d{2}|26\d{2}/);
+      if (!yearMatch) return String(new Date().getFullYear() + 543);
+      let year = Number(yearMatch[0]);
+      const monthIndex = THAI_MONTHS.findIndex(month => month && source.includes(month));
+      if (monthIndex >= 10) year += 1;
+      return String(year);
+    }
+
+    function procurementRecordTitle() {
+      return [docNo.value, vendor.value, docDate.value].filter(Boolean).join(' | ') || filenameEl.value || 'เอกสารจัดซื้อจัดจ้าง';
+    }
+
+    async function saveProcurementRecord() {
+      saveProcurementBtn.disabled = true;
+      saveProcurementBtn.textContent = 'กำลังบันทึก...';
+      try {
+        const fiscalYear = fiscalYearFromForm();
+        const res = await fetch('/api/procurement-record-save', {
+          method: 'POST',
+          headers: sessionHeaders({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify({
+            template: templateSelect.value,
+            filename: filenameEl.value,
+            fiscalYear,
+            title: procurementRecordTitle(),
+            docNo: docNo.value,
+            docDate: docDate.value,
+            vendor: vendor.value,
+            replacements: collectReplacements()
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'save failed');
+        showToast(`บันทึกเข้าคลังปีงบ ${fiscalYear} แล้ว`);
+        await loadSavedProcurements(fiscalYear);
+      } catch (error) {
+        showToast(error.message || 'บันทึกเข้าคลังไม่สำเร็จ');
+      } finally {
+        saveProcurementBtn.disabled = false;
+        saveProcurementBtn.textContent = 'บันทึกเข้าคลัง';
+      }
+    }
+
+    async function loadSavedProcurements(preferredYear = '') {
+      const selectedYear = preferredYear || savedFiscalYearSelect.value || '';
+      const params = new URLSearchParams();
+      if (selectedYear) params.set('year', selectedYear);
+      savedProcurementSummary.textContent = 'กำลังโหลดคลังไฟล์...';
+      try {
+        const res = await fetch(`/api/procurement-records?${params.toString()}`);
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'load failed');
+        const years = data.years || [];
+        savedFiscalYearSelect.innerHTML = '<option value="">ทุกปีงบประมาณ</option>' + years.map(year => (
+          `<option value="${tableCell(year)}">${tableCell(year)}</option>`
+        )).join('');
+        if (selectedYear && years.includes(selectedYear)) savedFiscalYearSelect.value = selectedYear;
+        savedProcurementRecords = data.records || [];
+        renderSavedProcurementTable();
+      } catch (error) {
+        savedProcurementRecords = [];
+        savedProcurementSummary.textContent = 'โหลดคลังไฟล์ไม่สำเร็จ';
+        savedProcurementTable.innerHTML = '';
+      }
+    }
+
+    function renderSavedProcurementTable() {
+      const records = savedProcurementRecords;
+      const yearLabel = savedFiscalYearSelect.value ? `ปีงบ ${savedFiscalYearSelect.value}` : 'ทุกปีงบประมาณ';
+      savedProcurementSummary.textContent = `แสดง ${yearLabel} | พบ ${records.length} ไฟล์ที่บันทึกไว้`;
+      if (!records.length) {
+        savedProcurementTable.innerHTML = '<tbody><tr><td>ยังไม่มีไฟล์ที่บันทึกไว้ในปีงบนี้</td></tr></tbody>';
+        return;
+      }
+      const rows = records.map(record => `
+        <tr>
+          <td><strong>ปีงบ ${tableCell(record.fiscalYear || '-')}</strong></td>
+          <td>
+            <div class="saved-actions">
+              <button class="small-btn" type="button" data-saved-download="${tableCell(record.id)}">โหลด Word</button>
+              <button class="remove-btn saved-delete-btn" type="button" data-saved-delete="${tableCell(record.id)}" title="เฉพาะ ADMIN เท่านั้น">ลบ</button>
+            </div>
+          </td>
+          <td>${tableCell(record.docNo)}</td>
+          <td>${tableCell(record.docDate)}</td>
+          <td>${tableCell(record.vendor)}</td>
+          <td>${tableCell(record.title || record.filename)}</td>
+          <td>${tableCell(record.createdAt || '')}</td>
+        </tr>
+      `).join('');
+      savedProcurementTable.innerHTML = `
+        <thead>
+          <tr>
+            <th>ปีงบที่บันทึก</th>
+            <th>จัดการ</th>
+            <th>เลขที่</th>
+            <th>วันที่</th>
+            <th>ร้าน/บริษัท</th>
+            <th>ชื่อรายการ</th>
+            <th>เวลาบันทึก</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      `;
+      savedProcurementTable.querySelectorAll('[data-saved-download]').forEach(button => {
+        button.addEventListener('click', () => {
+          window.location.href = `/api/procurement-record-download?id=${encodeURIComponent(button.dataset.savedDownload)}`;
+        });
+      });
+      savedProcurementTable.querySelectorAll('[data-saved-delete]').forEach(button => {
+        button.addEventListener('click', () => deleteSavedProcurementRecord(button.dataset.savedDelete));
+      });
+      applyAccess();
+    }
+
+    async function deleteSavedProcurementRecord(recordId) {
+      if (!recordId) return;
+      const record = savedProcurementRecords.find(item => item.id === recordId) || {};
+      const detail = [record.fiscalYear ? `ปีงบ ${record.fiscalYear}` : '', record.docNo, record.vendor, record.docDate].filter(Boolean).join(' | ');
+      if (!window.confirm(`ต้องการลบไฟล์ที่บันทึกไว้ใช่ไหม${detail ? `\n${detail}` : ''}`)) return;
+      try {
+        const res = await fetch('/api/procurement-record-delete', {
+          method: 'POST',
+          headers: adminHeaders({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify({ id: recordId })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'ลบไฟล์ไม่สำเร็จ');
+        showToast('ลบไฟล์ที่บันทึกไว้แล้ว');
+        await loadSavedProcurements(savedFiscalYearSelect.value);
+      } catch (error) {
+        showToast(error.message || 'ลบไฟล์ไม่สำเร็จ');
+      }
+    }
+
+    function extractGoogleSheetId(value = '') {
+      const text = String(value || '').trim();
+      const match = text.match(/\/spreadsheets\/d\/([-\w]+)/);
+      return match ? match[1] : text;
+    }
+
+    function renderAdminAudit(records = []) {
+      if (!adminAuditList) return;
+      if (!records.length) {
+        adminAuditList.innerHTML = '<div class="empty">ยังไม่มีประวัติการใช้งาน</div>';
+        return;
+      }
+      adminAuditList.innerHTML = records.map(record => {
+        const detail = record.detail && typeof record.detail === 'object'
+          ? Object.entries(record.detail).slice(0, 4).map(([key, value]) => `${tableCell(key)}: ${tableCell(Array.isArray(value) ? value.join(', ') : value)}`).join(' | ')
+          : '';
+        return `<div class="audit-item">
+          <b>${tableCell(record.action || '-')}</b>
+          <div>${tableCell(record.time || '')} | ${tableCell(record.user || '-')}</div>
+          ${detail ? `<div class="note">${detail}</div>` : ''}
+        </div>`;
+      }).join('');
+    }
+
+    async function loadAdminDashboard() {
+      if (!isAdminSession()) return;
+      try {
+        const res = await fetch('/api/admin-status', { headers: adminHeaders() });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'admin status failed');
+        const source = data.source === 'google' ? 'Google Sheets' : 'Excel';
+        adminSourceText.textContent = source;
+        adminGoogleMessage.textContent = data.google?.message || '-';
+        adminActiveFile.textContent = data.active?.file || '-';
+        adminActiveSheet.textContent = data.active?.sheet ? `ชีต ${data.active.sheet}` : '-';
+        adminSavedCount.textContent = data.savedCount ?? 0;
+        adminSavedYears.textContent = (data.savedYears || []).length ? `ปีงบ ${data.savedYears.join(', ')}` : '-';
+        const firstSource = data.google?.sources?.[0] || {};
+        if (firstSource.id) adminGoogleSheetId.value = firstSource.id;
+        if (firstSource.name) adminGoogleSheetName.value = firstSource.name;
+        renderAdminAudit(data.audit || []);
+      } catch (error) {
+        adminGoogleMessage.textContent = error.message || 'โหลดสถานะผู้ดูแลไม่สำเร็จ';
+        renderAdminAudit([]);
+      }
+    }
+
+    async function refreshAdminAudit() {
+      if (!isAdminSession()) return;
+      try {
+        const res = await fetch('/api/admin-audit-log', { headers: adminHeaders() });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'audit failed');
+        renderAdminAudit(data.records || []);
+      } catch (error) {
+        showToast('โหลดประวัติไม่สำเร็จ');
+      }
+    }
+
+    async function saveAdminGoogleConfig() {
+      if (!isAdminSession()) return showToast(MSG_ADMIN_ONLY);
+      const sheetId = extractGoogleSheetId(adminGoogleSheetId.value);
+      const sheetName = (adminGoogleSheetName.value || 'เลข69').trim();
+      if (!sheetId) return showToast('กรุณาใส่ Google Sheet ID');
+      adminSaveGoogleBtn.disabled = true;
+      adminSaveGoogleBtn.textContent = 'กำลังบันทึก...';
+      try {
+        const res = await fetch('/api/admin-google-config', {
+          method: 'POST',
+          headers: adminHeaders({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify({ sheetId, sheetName })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'save google failed');
+        showToast('บันทึกค่า Google Sheets แล้ว');
+        await loadNumberFiles();
+        await loadAdminDashboard();
+      } catch (error) {
+        showToast(error.message || 'บันทึกค่า Google Sheets ไม่สำเร็จ');
+      } finally {
+        adminSaveGoogleBtn.disabled = false;
+        adminSaveGoogleBtn.textContent = 'บันทึกค่า';
+      }
+    }
+
+    async function testAdminGoogleConnection() {
+      if (!isAdminSession()) return showToast(MSG_ADMIN_ONLY);
+      adminTestGoogleBtn.disabled = true;
+      adminTestGoogleBtn.textContent = 'กำลังทดสอบ...';
+      try {
+        const res = await fetch('/api/admin-google-test', {
+          method: 'POST',
+          headers: adminHeaders({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify({})
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || data.error || 'test failed');
+        showToast(data.message || 'เชื่อมต่อ Google Sheets ได้');
+        await loadAdminDashboard();
+      } catch (error) {
+        showToast(error.message || 'เชื่อมต่อ Google Sheets ไม่สำเร็จ');
+        await loadAdminDashboard();
+      } finally {
+        adminTestGoogleBtn.disabled = false;
+        adminTestGoogleBtn.textContent = 'ทดสอบเชื่อมต่อ';
+      }
+    }
+
+    async function checkNumberDuplicates() {
+      if (!isAdminSession()) return showToast(MSG_ADMIN_ONLY);
+      const file = numberFileSelect.value;
+      const sheet = numberSheetSelect.value;
+      const params = new URLSearchParams();
+      if (file) params.set('file', file);
+      if (sheet) params.set('sheet', sheet);
+      adminDuplicateSummary.textContent = 'กำลังตรวจเลขซ้ำ...';
+      try {
+        const res = await fetch(`/api/number-duplicates?${params.toString()}`, { headers: adminHeaders() });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'duplicate failed');
+        if (!data.count) {
+          adminDuplicateSummary.textContent = `ไม่พบเลขซ้ำใน ${data.file || '-'} | ชีต ${data.sheet || '-'}`;
+          showToast('ไม่พบเลขซ้ำ');
+          return;
+        }
+        const detail = (data.duplicates || []).map(item => `แถว ${item.excelRow}: ${item.value}`).join(' | ');
+        adminDuplicateSummary.textContent = `พบเลขซ้ำ ${data.count} จุด ในคอลัมน์ ${data.keyHeader || 'เลขที่'}: ${detail}`;
+        showToast('พบเลขซ้ำ กรุณาตรวจสอบ');
+      } catch (error) {
+        adminDuplicateSummary.textContent = error.message || 'ตรวจเลขซ้ำไม่สำเร็จ';
+      }
+    }
+
+    function adminBackupCurrentNumberFile() {
+      backupNumberFile();
+    }
+
+    function clearOriginalRedText() {
+      redCleared = true;
+      [docNo, docDate, procurementMode, department, project, activity, vendor, fundingType, inspectorName, receiptCode, deliveryNo, bookNo, withholdingTax, receiptPayee, receiptAddress, receiptFrom, receiptMaterialRef, requisitionerName, requisitionerPosition].forEach(input => {
+        input.value = '';
+      });
+      items = [{ name: '', qty: '', unit: '', price: '' }];
+      vatAmount = '';
+      renderItems();
+      bindInlineEditors(formPreview);
+      formPreview.querySelectorAll('[data-bind]').forEach(input => {
+        input.value = '';
+      });
+      fieldsEl.querySelectorAll('input[data-key]').forEach(input => {
+        input.value = '';
+      });
+      formPreview.querySelectorAll('tr[data-generated-item-row="1"]').forEach(row => row.remove());
+      formPreview.querySelectorAll('.red-fill[data-red-key]').forEach(span => {
+        span.textContent = '';
+      });
+      fieldsEl.querySelectorAll('.limit').forEach(limit => {
+        limit.textContent = '0 ตัวอักษร';
+      });
+      showToast('ล้างข้อความสีแดงเดิมแล้ว');
+    }
+
+    async function downloadDocx() {
+      downloadBtn.disabled = true;
+      downloadBtn.textContent = 'กำลังสร้างไฟล์...';
+      try {
+        const res = await fetch('/api/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            template: templateSelect.value,
+            filename: filenameEl.value,
+            replacements: collectReplacements()
+          })
+        });
+        if (!res.ok) throw new Error('generate failed');
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filenameEl.value || 'ฟอร์มพัสดุ-แก้ไขแล้ว.docx';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('ดาวน์โหลดไฟล์ Word แล้ว');
+      } catch (error) {
+        showToast('สร้างไฟล์ไม่สำเร็จ');
+      } finally {
+        downloadBtn.disabled = false;
+        downloadBtn.textContent = 'ดาวน์โหลด Word';
+      }
+    }
+
+      [docNo, docDate, procurementMode, department, project, activity, vendor, fundingType, inspectorName, receiptCode, deliveryNo, bookNo, withholdingTax, receiptPayee, receiptAddress, receiptFrom, receiptMaterialRef, requisitionerName, requisitionerPosition].forEach(input => {
+      input.addEventListener('input', () => {
+        redCleared = false;
+        syncProcurementModeButtons(document);
+        syncAdvancedFields();
+        renderPreview();
+      });
+    });
+    templateSelect.addEventListener('change', () => {
+      renderFields();
+      renderPreview();
+    });
+    approvalTemplateSelect.addEventListener('change', async () => {
+      approvalCleared = false;
+      const selected = selectedApprovalTemplate();
+      if (selected) {
+        approvalFilename.value = selected.name.replace(/\.docx$/i, '-แก้ไขแล้ว.docx');
+      }
+      renderApprovalFields();
+      await loadApprovalPreview();
+    });
+    addItemBtn.addEventListener('click', () => {
+      redCleared = false;
+      items.push({ name: '', qty: '', unit: 'ชิ้น', price: '0' });
+      renderItems();
+      syncAdvancedFields();
+      renderPreview();
+    });
+    clearRedBtn.addEventListener('click', clearOriginalRedText);
+    saveProcurementBtn.addEventListener('click', saveProcurementRecord);
+    downloadBtn.addEventListener('click', downloadDocx);
+    approvalClearBtn.addEventListener('click', clearApprovalOriginalText);
+    approvalAddItemBtn.addEventListener('click', () => {
+      approvalCleared = false;
+      approvalItems.push({ name: '', detail: '', qty: '', unit: '', price: '', amount: '', note: '' });
+      renderApprovalItems();
+      refreshApprovalPreview();
+    });
+    approvalDownloadBtn.addEventListener('click', downloadApprovalDocx);
+    approvalSectionTabs.querySelectorAll('[data-approval-section]').forEach(button => {
+      button.addEventListener('click', () => switchApprovalSection(button.dataset.approvalSection));
+    });
+    function requireAdminAction(action) {
+      return async function guardedAdminAction(...args) {
+        if (!isAdminSession()) {
+          showToast(MSG_ADMIN_ONLY);
+          applyAccess();
+          return;
+        }
+        return action.apply(this, args);
+      };
+    }
+    createNumberFile = requireAdminAction(createNumberFile);
+    deleteNumberFile = requireAdminAction(deleteNumberFile);
+    deleteNumberRow = requireAdminAction(deleteNumberRow);
+    uploadNumberFile = requireAdminAction(uploadNumberFile);
+    deleteSavedProcurementRecord = requireAdminAction(deleteSavedProcurementRecord);
+    numberFileSelect.addEventListener('change', async () => {
+      renderNumberSheetOptions();
+      if (isAdminSession()) await setActiveNumberFile(numberFileSelect.value, numberSheetSelect.value || '');
+      await loadNumberLog();
+    });
+    numberSheetSelect.addEventListener('change', async () => {
+      renderNumberSheetTabs();
+      if (isAdminSession()) await setActiveNumberFile(numberFileSelect.value, numberSheetSelect.value || '');
+      await loadNumberLog();
+    });
+    numberUploadInput.addEventListener('change', uploadNumberFile);
+    createNumberFileBtn.addEventListener('click', createNumberFile);
+    downloadNumberFileBtn.addEventListener('click', downloadNumberFile);
+    backupNumberFileBtn.addEventListener('click', backupNumberFile);
+    deleteNumberFileBtn.addEventListener('click', deleteNumberFile);
+    addNumberRowBtn.addEventListener('click', addNumberRow);
+    savedFiscalYearSelect.addEventListener('change', () => loadSavedProcurements(savedFiscalYearSelect.value));
+    savedRefreshBtn.addEventListener('click', () => loadSavedProcurements(savedFiscalYearSelect.value));
+    adminRefreshBtn.addEventListener('click', loadAdminDashboard);
+    adminSaveGoogleBtn.addEventListener('click', saveAdminGoogleConfig);
+    adminTestGoogleBtn.addEventListener('click', testAdminGoogleConnection);
+    adminBackupBtn.addEventListener('click', adminBackupCurrentNumberFile);
+    adminCheckDuplicateBtn.addEventListener('click', checkNumberDuplicates);
+    adminOpenNumberBtn.addEventListener('click', () => showScreen('numberLogScreen'));
+    adminAuditRefreshBtn.addEventListener('click', refreshAdminAudit);
+    loginRole.addEventListener('change', syncLoginRole);
+    loginBtn.addEventListener('click', loginToApp);
+    logoutBtn.addEventListener('click', logoutFromApp);
+    loginPassword.addEventListener('keydown', event => {
+      if (event.key === 'Enter') loginToApp();
+    });
+    document.querySelectorAll('[data-open-screen]').forEach(button => {
+      button.addEventListener('click', () => showScreen(button.dataset.openScreen));
+    });
+    restoreLoginSession();
+    loadTemplates();
+    loadNumberFiles();
+  </script>
+</body>
+</html>
